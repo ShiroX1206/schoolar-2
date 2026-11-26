@@ -27,7 +27,7 @@ INSERT INTO eligibility_criteria
 (scholarship_id, min_gwa, max_gwa, max_annual_income, min_age, max_age, year_levels, course_scope, residency_required)
 SELECT id, NULL, 2.00, NULL, NULL, NULL,
 '["1st Year","2nd Year","3rd Year","4th Year"]',
-'["Science","Technology","Engineering","Mathematics"]',
+'["Information Technology","Computer Science","Engineering","Agriculture","Marine Biology"]',
 0
 FROM scholarships
 WHERE name = 'DOST-SEI Scholarship'
