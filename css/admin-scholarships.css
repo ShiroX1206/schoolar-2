@@ -160,87 +160,75 @@ body {
   margin-top: 2px;
 }
 
-.scholarship-row .row-actions {
+.scholarship-row .row-actions,
+.scholarship-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
-.status-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: clamp(0.8rem, 1vw, 0.85rem);
+.scholarship-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  user-select: none;
+  transition: all 0.2s ease;
 }
 
-.switch {
-  position: relative;
-  width: 42px;
-  height: 24px;
-  background: #e5e7eb;
-  border-radius: 20px;
-  transition: 0.2s;
-  flex-shrink: 0;
+.scholarship-actions button:active {
+  transform: scale(0.97);
 }
 
-.switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  background: #fff;
-  border-radius: 50%;
-  transition: 0.2s;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+.scholarship-actions button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
 }
 
-.switch.on {
-  background: #16a34a;
+/* Available / Active */
+.status.available {
+  background-color: #22c55e;
+  color: white;
 }
 
-.switch.on::after {
-  left: 21px;
+.status.available:hover {
+  background-color: #16a34a;
 }
 
-.icon-btn {
-  width: 38px;
-  height: 38px;
-  border: none;
-  border-radius: 8px;
-  background: #eff6ff;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: 0.2s;
+/* Not Available / Inactive */
+.status.inactive {
+  background-color: #ef4444;
+  color: white;
 }
 
-.icon-btn img {
-  width: 16px;
+.status.inactive:hover {
+  background-color: #dc2626;
 }
 
-.icon-btn:hover {
-  background: #dbeafe;
+/* Edit Button (blue, filled) */
+.scholarship-actions .edit-btn {
+  background-color: #3b82f6;
+  color: white;
 }
 
-.icon-btn.delete {
-  background: #fef2f2;
+.scholarship-actions .edit-btn:hover {
+  background-color: #2563eb;
 }
 
-.icon-btn.delete:hover {
-  background: #fee2e2;
+/* Delete Button (red outline, so it looks different from the
+   red "Not Available" status button next to it) */
+.scholarship-actions .delete-btn {
+  background-color: #fff;
+  color: #dc2626;
+  box-shadow: inset 0 0 0 2px #ef4444;
 }
 
-.empty-state {
-  background: #fff;
-  border-radius: 14px;
-  padding: 40px;
-  text-align: center;
-  color: #888;
+.scholarship-actions .delete-btn:hover {
+  background-color: #ef4444;
+  color: white;
 }
 
 /* Modal */
@@ -419,8 +407,13 @@ body {
     align-items: stretch;
   }
 
-  .scholarship-row .row-actions {
+  .scholarship-row .row-actions,
+  .scholarship-actions {
     justify-content: space-between;
+  }
+
+  .scholarship-actions button {
+    flex: 1;
   }
 
   .field-row {
@@ -465,4 +458,3 @@ body {
       brightness(97%) contrast(94%);
   }
 }
-
