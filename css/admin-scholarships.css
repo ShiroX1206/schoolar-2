@@ -190,8 +190,8 @@ body {
 
 /* Available / Active */
 .status.available {
-  background-color: #22c55e;
-  color: white;
+  background-color: #22c55e !important;
+  color: white !important;
 }
 
 .status.available:hover {
@@ -200,8 +200,8 @@ body {
 
 /* Not Available / Inactive */
 .status.inactive {
-  background-color: #ef4444;
-  color: white;
+  background-color: #ef4444 !important;
+  color: white !important;
 }
 
 .status.inactive:hover {
@@ -210,8 +210,8 @@ body {
 
 /* Edit Button (blue, filled) */
 .scholarship-actions .edit-btn {
-  background-color: #3b82f6;
-  color: white;
+  background-color: #3b82f6 !important;
+  color: white !important;
 }
 
 .scholarship-actions .edit-btn:hover {
@@ -221,9 +221,9 @@ body {
 /* Delete Button (red outline, so it looks different from the
    red "Not Available" status button next to it) */
 .scholarship-actions .delete-btn {
-  background-color: #fff;
-  color: #dc2626;
-  box-shadow: inset 0 0 0 2px #ef4444;
+  background-color: #fff !important;
+  color: #dc2626 !important;
+  box-shadow: inset 0 0 0 2px #ef4444 !important;
 }
 
 .scholarship-actions .delete-btn:hover {

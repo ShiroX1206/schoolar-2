@@ -110,7 +110,7 @@ function displayScholarships() {
     const actions = document.createElement("div");
     actions.className = "scholarship-actions";
 
-    const statusButton = document.createElement("button");
+    const statusButton = document.createElement("button"); //Status button
     statusButton.type = "button";
 
     if (scholarship.status === "available") {
@@ -124,7 +124,7 @@ function displayScholarships() {
       changeStatus(scholarship.id, scholarship.status);
     });
 
-    const editButton = document.createElement("button");
+    const editButton = document.createElement("button"); //Edit button
     editButton.type = "button";
     editButton.className = "edit-btn";
     editButton.textContent = "Edit";
@@ -132,7 +132,7 @@ function displayScholarships() {
       editScholarship(scholarship.id);
     });
 
-    const deleteButton = document.createElement("button");
+    const deleteButton = document.createElement("button"); //Delete button
     deleteButton.type = "button";
     deleteButton.className = "delete-btn";
     deleteButton.textContent = "Delete";
