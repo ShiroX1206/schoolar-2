@@ -58,16 +58,8 @@ function getCriteria($conn, $scholarshipId)
         );
     }
 
-    $yearLevels = json_decode($criteria["year_levels"], true);
-    $courseScope = json_decode($criteria["course_scope"], true);
-
-    if (!is_array($yearLevels)) {
-        $yearLevels = array();
-    }
-
-    if (!is_array($courseScope)) {
-        $courseScope = array();
-    }
+    $yearLevels = eligibilityOptions(json_decode($criteria["year_levels"] ?? "[]", true));
+    $courseScope = eligibilityOptions(json_decode($criteria["course_scope"] ?? "[]", true));
 
     return array(
         "min_gwa" => $criteria["min_gwa"] !== null ? (float)$criteria["min_gwa"] : null,
@@ -79,6 +71,12 @@ function getCriteria($conn, $scholarshipId)
         "course_scope" => $courseScope,
         "residency_required" => (bool)$criteria["residency_required"]
     );
+}
+
+function eligibilityOptions($value)
+{
+    $options = is_array($value) ? array_filter($value, "is_string") : [];
+    return array_values(array_unique(array_filter(array_map("trim", $options), fn ($option) => $option !== "")));
 }
 
 function formatScholarship($conn, $row)

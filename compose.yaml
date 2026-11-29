@@ -1,0 +1,41 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: schoolar_db
+      DB_USER: schoolar
+      DB_PASSWORD: ${SERVICE_PASSWORD_64_SCHOOLARDB}
+      SCHOOLAR_DISABLE_BIRTHDATE_RESET: 'true'
+    healthcheck:
+      test: [CMD, curl, '--fail', '--silent', 'http://127.0.0.1/SCHOOlar/api/reference.php?type=schools']
+      interval: 15s
+      timeout: 4s
+      retries: 5
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: schoolar_db
+      MARIADB_USER: schoolar
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_64_SCHOOLARDB}
+      MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_64_SCHOOLARROOT}
+    healthcheck:
+      test: [CMD, healthcheck.sh, '--connect', '--innodb_initialized']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 3m
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/schoolar_schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+      - ./deploy/remove-demo-accounts.sql:/docker-entrypoint-initdb.d/20-remove-demo-accounts.sql:ro
+      - ./database/phase3_seed_scholarships.sql:/docker-entrypoint-initdb.d/30-sample-scholarships.sql:ro
+
+volumes:
+  db-data:

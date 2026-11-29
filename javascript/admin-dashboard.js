@@ -22,7 +22,7 @@ async function loadAdminName() {
 
 async function loadDashboard() {
     try {
-        const scholarships = await getScholarships(true);
+        const scholarships = await apiRequest("/admin/scholarships.php");
 
         totalElement.textContent = scholarships.length;
 

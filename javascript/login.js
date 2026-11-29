@@ -2,9 +2,11 @@
 
 const loginForm = document.getElementById("login-form");
 const errorMessage = document.getElementById("error-msg");
+const loginButton = document.getElementById("login-btn");
 
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (loginButton.disabled) return;
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
@@ -12,7 +14,6 @@ loginForm.addEventListener("submit", async function (event) {
 
     errorMessage.textContent = "";
     errorMessage.classList.remove("show");
-    errorMessage.style.color = "#dc2626";
 
     if (email === "") {
         errorMessage.textContent = "Please enter your email address.";
@@ -32,6 +33,9 @@ loginForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    loginButton.disabled = true;
+    loginButton.setAttribute("aria-busy", "true");
+    loginButton.textContent = "Signing in…";
     try {
         const response = await fetch("/SCHOOlar/api/auth/login.php", {
             method: "POST",
@@ -52,18 +56,12 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error(data.error || "Login failed.");
         }
 
-        window.location.href = "/SCHOOlar/User/user-dashboard.html";
+        window.location.href = "/dashboard";
     } catch (error) {
         errorMessage.textContent = error.message;
         errorMessage.classList.add("show");
+        loginButton.disabled = false;
+        loginButton.removeAttribute("aria-busy");
+        loginButton.textContent = "Sign in";
     }
 });
-
-const forgotPasswordLink = document.getElementById("forgot-password");
-
-if (forgotPasswordLink !== null) {
-    forgotPasswordLink.addEventListener("click", function (event) {
-        event.preventDefault();
-        window.location.href = "/SCHOOlar/forgot-password.html";
-    });
-}

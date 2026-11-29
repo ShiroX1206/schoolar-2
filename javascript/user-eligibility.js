@@ -1,210 +1,297 @@
-// This file controls the Eligibility Checker.
-// The student's profile and scholarship criteria now come from MySQL.
+(() => {
+    const cleanPath = window.location.pathname.match(/^\/eligibility\/(\d+)\/?$/);
+    const scholarshipId = cleanPath ? cleanPath[1] : new URLSearchParams(window.location.search).get("id");
+    const checkerPath = "/user/eligibility.php" +
+        (scholarshipId ? "?id=" + encodeURIComponent(scholarshipId) : "");
 
-const photoButton = document.getElementById("photo-edit-btn");
-const photoInput = document.getElementById("photoInput");
-const avatar = document.getElementById("avatar");
-const checkButton = document.querySelector(".check-btn");
-const resultBox = document.getElementById("resultBox");
-const resultValue = document.getElementById("resultValue");
-const scholarshipNameElement = document.getElementById("scholarshipName");
-let currentScholarship = null;
-let currentProfile = null;
+    const byId = (id) => document.getElementById(id);
+    const loadFeedback = byId("loadFeedback");
+    const loadMessage = byId("loadMessage");
+    const retryButton = byId("retryButton");
+    const checkerContent = byId("checkerContent");
+    const checkButton = byId("checkButton");
+    const checkFeedback = byId("checkFeedback");
+    const checkDialog = byId("checkDialog");
+    const dialogClose = byId("dialogClose");
+    const dialogDetails = byId("dialogDetails");
+    const dialogRetry = byId("dialogRetry");
+    const dialogPhoto = byId("dialogPhoto");
+    const dialogPhotoFallback = byId("dialogPhotoFallback");
+    const dialogOutcome = byId("dialogOutcome");
+    const resultArea = byId("resultArea");
+    const resultDetails = byId("resultDetails");
+    const detailsButton = byId("detailsButton");
+    const profileFields = byId("profileFields");
+    const profileTemplate = byId("profileFieldTemplate");
+    const checkTemplate = byId("checkTemplate");
+    const checksList = byId("checksList");
 
-async function loadCheckerData() {
-    try {
-        const profile = await apiRequest("/user/profile.php");
-        currentProfile = profile;
-
-        const id = new URLSearchParams(window.location.search).get("id");
-
-        if (id !== null) {
-            currentScholarship = await apiRequest("/scholarships/list.php?id=" + encodeURIComponent(id));
-        } else {
-            const scholarships = await getScholarships(false);
-            currentScholarship = scholarships.length > 0 ? scholarships[0] : null;
-        }
-
-        document.getElementById("age").value = profile.age === null ? "" : profile.age;
-        document.getElementById("school").value = profile.school_name || "";
-        document.getElementById("course").value = profile.course_name || "";
-        document.getElementById("yearLevel").value = profile.year || "";
-        document.getElementById("gpa").value = profile.gwa || "";
-        document.getElementById("income").value = profile.income || "";
-
-        await loadSavedAddress(profile);
-
-        if (currentScholarship !== null) {
-            scholarshipNameElement.textContent = currentScholarship.name;
-        }
-    } catch (error) {
-        scholarshipNameElement.textContent = "Could not load scholarship.";
-    }
-}
-
-// Shows the student's saved address as readable names instead of PSGC codes.
-async function loadSavedAddress(profile) {
-    const addressInput = document.getElementById("barangay");
-
-    if (addressInput === null) {
-        return;
-    }
-
-    const parts = [];
-
-    try {
-        if (profile.barangay) {
-            const response = await fetch("https://psgc.cloud/api/barangays/" + encodeURIComponent(profile.barangay));
-
-            if (response.ok) {
-                const barangay = await response.json();
-                parts.push(barangay.name);
-            }
-        }
-    } catch (error) {
-        console.log("Could not load the barangay name.");
-    }
-
-    try {
-        if (profile.municipality) {
-            const response = await fetch("https://psgc.cloud/api/cities-municipalities/" + encodeURIComponent(profile.municipality));
-
-            if (response.ok) {
-                const municipality = await response.json();
-                parts.push(municipality.name);
-            }
-        }
-    } catch (error) {
-        console.log("Could not load the municipality name.");
-    }
-
-    addressInput.value = parts.length > 0 ? parts.join(", ") : "Saved address on file";
-}
-
-// This function checks if the student's course matches at least one
-// of the scholarship's allowed course keywords (for example "Engineering"
-// matches a course named "Bachelor of Science in Civil Engineering").
-function courseMatchesScope(courseName, courseScope) {
-    if (courseScope.length === 0) {
-        return true;
-    }
-
-    if (!courseName) {
-        return false;
-    }
-
-    const lowerCourseName = courseName.toLowerCase();
-
-    for (let i = 0; i < courseScope.length; i++) {
-        if (lowerCourseName.indexOf(courseScope[i].toLowerCase()) !== -1) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-// This function checks if the student's saved address matches the
-// scholarship's location. If the scholarship has a barangay set, the
-// student's barangay must match. Otherwise, if it has a municipality
-// set, the student's municipality must match.
-function studentMeetsResidency(profile, scholarship) {
-    if (scholarship.barangay_code) {
-        return profile.barangay === scholarship.barangay_code;
-    }
-
-    if (scholarship.municipality_code) {
-        return profile.municipality === scholarship.municipality_code;
-    }
-
-    // The scholarship has no specific location, so there is nothing
-    // to check the student's residency against.
-    return true;
-}
-
-function checkEligibility() {
-    if (currentScholarship === null) {
-        resultValue.textContent = "Scholarship not found.";
-        resultBox.classList.add("show");
-        return;
-    }
-
-    const age = Number(document.getElementById("age").value);
-    const gwa = Number(document.getElementById("gpa").value);
-    const income = Number(document.getElementById("income").value);
-    const yearLevel = document.getElementById("yearLevel").value;
-    const courseName = document.getElementById("course").value || currentProfile.course_name;
-    const criteria = currentScholarship.criteria;
-    const reasons = [];
-
-    if (criteria.min_age !== null && age < Number(criteria.min_age)) {
-        reasons.push("Your age is below the minimum age.");
-    }
-
-    if (criteria.max_age !== null && age > Number(criteria.max_age)) {
-        reasons.push("Your age is above the maximum age.");
-    }
-
-    if (criteria.min_gwa !== null && gwa < Number(criteria.min_gwa)) {
-        reasons.push("Your GWA / average does not meet the minimum requirement.");
-    }
-
-    if (criteria.max_gwa !== null && gwa > Number(criteria.max_gwa)) {
-        reasons.push("Your GWA / average is above the allowed maximum.");
-    }
-
-    if (criteria.max_annual_income !== null && income > Number(criteria.max_annual_income)) {
-        reasons.push("Your annual family income is above the allowed amount.");
-    }
-
-    if (criteria.year_levels.length > 0 && criteria.year_levels.indexOf(yearLevel) === -1) {
-        reasons.push("Your year level is not included in the scholarship requirements.");
-    }
-
-    if (!courseMatchesScope(courseName, criteria.course_scope)) {
-        reasons.push("Your course is not included in the scholarship requirements.");
-    }
-
-    if (criteria.residency_required && !studentMeetsResidency(currentProfile, currentScholarship)) {
-        reasons.push("This scholarship requires residency in a specific area that does not match your saved address.");
-    }
-
-    resultBox.classList.add("show");
-
-    if (reasons.length === 0) {
-        resultValue.textContent = "You appear eligible based on the entered information.";
-    } else {
-        resultValue.textContent = "Not eligible: " + reasons.join(" ");
-    }
-}
-
-if (photoButton !== null && photoInput !== null) {
-    photoButton.addEventListener("click", function () {
-        photoInput.click();
+    const currency = new Intl.NumberFormat("en-PH", {
+        style: "currency",
+        currency: "PHP",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
     });
+    const averages = new Intl.NumberFormat("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    const summaries = {
+        eligible: {
+            title: "Congratulations, you’re highly eligible!",
+            description: "Your saved profile meets every requirement checked here. The scholarship provider confirms final eligibility.",
+            icon: "icon-check"
+        },
+        not_eligible: {
+            title: "Sorry, you don’t meet all requirements",
+            description: "One or more requirements do not match your saved profile.",
+            icon: "icon-cross"
+        },
+        incomplete: {
+            title: "Complete your profile to check eligibility",
+            description: "Some required details are missing. View the result to see what to update in your profile.",
+            icon: "icon-info"
+        },
+        criteria_unavailable: {
+            title: "Eligibility can’t be confirmed yet",
+            description: "Review the scholarship requirements and confirm them with the provider.",
+            icon: "icon-info"
+        }
+    };
+    const rowStatuses = {
+        met: { label: "Met", icon: "icon-check" },
+        not_met: { label: "Not met", icon: "icon-cross" },
+        missing: { label: "Missing from profile", icon: "icon-info" },
+        needs_review: { label: "Needs confirmation", icon: "icon-info" }
+    };
 
-    photoInput.addEventListener("change", function () {
-        if (photoInput.files.length === 0) {
+    let checking = false;
+
+    function formatNumber(value, format) {
+        return value !== null && value !== "" && value !== undefined && Number.isFinite(Number(value))
+            ? format(Number(value))
+            : "";
+    }
+
+    function renderProfile(profile) {
+        const address = profile.barangay && profile.municipality
+            ? "Barangay and municipality saved"
+            : profile.barangay ? "Barangay saved" : profile.municipality ? "Municipality saved" : "";
+        const fields = [
+            { label: "School", value: profile.school },
+            { label: "Course", value: profile.course },
+            { label: "Year level", value: profile.year },
+            { label: "Age", value: formatNumber(profile.age, (age) => age + " years") },
+            { label: "GWA", value: formatNumber(profile.gwa, (gwa) => averages.format(gwa)) },
+            { label: "Annual family income", value: formatNumber(profile.income, (income) => currency.format(income)) },
+            { label: "Saved address", value: address, wide: true }
+        ];
+        profileFields.replaceChildren(...fields.map(({ label, value, wide }) => {
+            const field = profileTemplate.content.firstElementChild.cloneNode(true);
+            field.querySelector("dt").textContent = label;
+            const description = field.querySelector("dd");
+            description.textContent = value || "Not saved";
+            description.toggleAttribute("data-missing", !value);
+            field.classList.toggle("profile-wide", Boolean(wide));
+            return field;
+        }));
+    }
+
+    function setDetailsOpen(open, restoreFocus = false) {
+        detailsButton.setAttribute("aria-expanded", String(open));
+        detailsButton.querySelector("span").textContent = open ? "Hide eligibility result" : "View eligibility result";
+        resultDetails.hidden = !open;
+        if (open) {
+            byId("detailsHeading").focus();
+        } else if (restoreFocus) {
+            detailsButton.focus();
+        }
+    }
+
+    function renderResult(result, requirements) {
+        const summary = summaries[result.status] || summaries.criteria_unavailable;
+        resultArea.hidden = false;
+        const resultSummary = byId("resultSummary");
+        resultSummary.dataset.tone = result.status;
+        resultSummary.querySelector("use").setAttribute("href", "#" + summary.icon);
+        byId("resultTitle").textContent = summary.title;
+        byId("resultDescription").textContent = summary.description;
+
+        const checks = result.checks;
+        const metCount = checks.filter((check) => check.status === "met").length;
+        byId("detailsCount").textContent = checks.length
+            ? metCount + " of " + checks.length + " requirements met"
+            : "";
+        byId("emptyChecks").hidden = checks.length > 0;
+        checksList.replaceChildren(...checks.map((check) => {
+            const row = checkTemplate.content.firstElementChild.cloneNode(true);
+            const status = rowStatuses[check.status] || rowStatuses.needs_review;
+            const badge = row.querySelector(".check-status");
+            badge.dataset.tone = check.status;
+            badge.querySelector("use").setAttribute("href", "#" + status.icon);
+            badge.querySelector("span").textContent = status.label;
+            row.querySelector("h3").textContent = check.label;
+            row.querySelector("[data-profile]").textContent = check.profile;
+            row.querySelector("[data-requirement]").textContent = check.requirement;
+            const detail = row.querySelector(".check-detail");
+            detail.textContent = check.detail;
+            detail.hidden = !check.detail;
+            return row;
+        }));
+
+        byId("manualRequirements").hidden = requirements.length === 0;
+        byId("manualList").replaceChildren(...requirements.map((requirement) => {
+            const item = document.createElement("li");
+            item.textContent = requirement;
+            return item;
+        }));
+    }
+
+    function setScholarshipLink(id) {
+        if (id) {
+            byId("backLink").href = "/scholarships/" + encodeURIComponent(id);
+            byId("backLabel").textContent = "Back to scholarship";
+        }
+    }
+
+    function setPhotoVisible(visible) {
+        dialogPhoto.hidden = !visible;
+        dialogPhotoFallback.toggleAttribute("hidden", visible);
+    }
+
+    function renderChecker(data) {
+        byId("scholarshipName").textContent = data.scholarship.name;
+        const provider = byId("scholarshipProvider");
+        provider.textContent = data.scholarship.provider || "";
+        provider.hidden = !data.scholarship.provider;
+        setScholarshipLink(data.scholarship.id);
+        renderProfile(data.profile);
+        const studentName = byId("dialogStudentName");
+        studentName.textContent = data.profile.name || "";
+        studentName.hidden = !data.profile.name;
+        if (data.profile.has_photo) {
+            if (!dialogPhoto.hasAttribute("src")) {
+                dialogPhoto.src = "/SCHOOlar/api/user/profile-photo.php?v=" + Date.now();
+            }
+        } else {
+            dialogPhoto.removeAttribute("src");
+            setPhotoVisible(false);
+        }
+        checkerContent.hidden = false;
+    }
+
+    function requestErrorMessage(error) {
+        return error instanceof SyntaxError || error instanceof TypeError
+            ? "We couldn’t load eligibility. Check your connection and try again."
+            : error.message || "We couldn’t load eligibility. Please try again.";
+    }
+
+    async function loadChecker() {
+        retryButton.disabled = true;
+        retryButton.hidden = true;
+        loadFeedback.removeAttribute("data-error");
+        loadFeedback.hidden = false;
+        loadMessage.textContent = "Loading your profile and scholarship…";
+
+        try {
+            renderChecker(await apiRequest(checkerPath));
+            loadFeedback.hidden = true;
+        } catch (error) {
+            loadFeedback.setAttribute("data-error", "");
+            loadMessage.textContent = requestErrorMessage(error);
+            retryButton.hidden = false;
+        } finally {
+            retryButton.disabled = false;
+        }
+    }
+
+    function updateDialog(state, summary, tone = "") {
+        checkDialog.dataset.state = state;
+        checkDialog.dataset.tone = tone;
+        byId("dialogTitle").textContent = summary.title;
+        byId("dialogDescription").textContent = summary.description;
+        dialogDetails.hidden = state !== "result";
+        dialogRetry.hidden = state !== "error";
+        dialogOutcome.hidden = !summary.icon;
+        if (summary.icon) {
+            dialogOutcome.querySelector("use").setAttribute("href", "#" + summary.icon);
+        }
+    }
+
+    async function checkEligibility() {
+        if (checking) {
             return;
         }
+        checking = true;
+        checkButton.disabled = true;
+        checkButton.querySelector("span").textContent = "Checking eligibility…";
+        checkFeedback.hidden = true;
+        setDetailsOpen(false);
+        resultArea.hidden = true;
 
-        const selectedFile = photoInput.files[0];
-        const reader = new FileReader();
+        updateDialog("checking", {
+            title: "Checking eligibility…",
+            description: "Comparing your saved profile with the scholarship requirements."
+        });
+        if (checkDialog.open) {
+            dialogClose.focus();
+        } else if (typeof checkDialog.showModal === "function") {
+            checkDialog.returnValue = "";
+            checkDialog.showModal();
+        }
+        const started = performance.now();
 
-        reader.onload = function (event) {
-            const avatarImage = avatar.querySelector("img");
-
-            if (avatarImage !== null) {
-                avatarImage.src = event.target.result;
+        try {
+            const data = await apiRequest(checkerPath, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: "{}"
+            });
+            const remaining = 520 - (performance.now() - started);
+            if (checkDialog.open && remaining > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                await new Promise((resolve) => window.setTimeout(resolve, remaining));
             }
-        };
+            renderChecker(data);
+            renderResult(data.result, data.scholarship.requirements);
+            if (checkDialog.open) {
+                const summary = summaries[data.result.status] || summaries.criteria_unavailable;
+                updateDialog("result", summary, data.result.status);
+            }
+        } catch (error) {
+            const description = requestErrorMessage(error);
+            checkFeedback.textContent = description;
+            checkFeedback.hidden = false;
+            if (checkDialog.open) {
+                updateDialog("error", { title: "The check couldn’t finish", description, icon: "icon-info" }, "not_eligible");
+            }
+        } finally {
+            checking = false;
+            checkButton.querySelector("span").textContent = "Check eligibility";
+            checkButton.disabled = false;
+        }
+    }
 
-        reader.readAsDataURL(selectedFile);
+    setScholarshipLink(scholarshipId);
+    dialogPhoto.addEventListener("load", () => setPhotoVisible(dialogPhoto.hasAttribute("src")));
+    dialogPhoto.addEventListener("error", () => {
+        dialogPhoto.removeAttribute("src");
+        setPhotoVisible(false);
     });
-}
-
-checkButton.addEventListener("click", function () {
-    checkEligibility();
-});
-
-loadCheckerData();
+    checkButton.addEventListener("click", checkEligibility);
+    retryButton.addEventListener("click", loadChecker);
+    dialogRetry.addEventListener("click", checkEligibility);
+    dialogClose.addEventListener("click", () => checkDialog.close());
+    dialogDetails.addEventListener("click", () => checkDialog.close("details"));
+    checkDialog.addEventListener("close", () => {
+        if (checkDialog.returnValue === "details") {
+            setDetailsOpen(true);
+        } else if (checking) {
+            byId("assessmentHeading").focus();
+        } else {
+            checkButton.focus();
+        }
+    });
+    detailsButton.addEventListener("click", () => setDetailsOpen(resultDetails.hidden));
+    byId("closeDetailsButton").addEventListener("click", () => setDetailsOpen(false, true));
+    loadChecker();
+})();

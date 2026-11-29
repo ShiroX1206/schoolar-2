@@ -22,19 +22,30 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     sendResponse(array("error" => "Please enter a valid email address."), 400);
 }
 
-$stmt = $conn->prepare("SELECT id, full_name, email, password_hash, role FROM users WHERE email = ? LIMIT 1");
-$stmt->bind_param("s", $email);
+$stmt = $conn->prepare("SELECT id, full_name, email, password_hash, 'user' AS role FROM users WHERE email = ? UNION ALL SELECT id, full_name, email, password_hash, 'admin' AS role FROM admins WHERE email = ?");
+$stmt->bind_param("ss", $email, $email);
 $stmt->execute();
-$result = $stmt->get_result();
-$user = $result->fetch_assoc();
+$accounts = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
-if (!$user || !password_verify($password, $user["password_hash"])) {
-    sendResponse(array("error" => "Invalid email or password."), 401);
+$user = null;
+$wrongPortal = false;
+foreach ($accounts as $account) {
+    if (!password_verify($password, $account["password_hash"])) {
+        continue;
+    }
+    if ($requiredRole !== "" && $account["role"] !== $requiredRole) {
+        $wrongPortal = true;
+        continue;
+    }
+    $user = $account;
+    break;
 }
-
-if ($requiredRole !== "" && $user["role"] !== $requiredRole) {
-    sendResponse(array("error" => "This account cannot use this login page."), 403);
+if ($user === null) {
+    if ($wrongPortal) {
+        sendResponse(array("error" => "This account cannot use this login page."), 403);
+    }
+    sendResponse(array("error" => "Invalid email or password."), 401);
 }
 
 session_regenerate_id(true);

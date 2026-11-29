@@ -11,25 +11,32 @@ const locationValue = document.getElementById("locationValue");
 const contactList = document.getElementById("contactList");
 const saveButton = document.getElementById("saveBtn");
 const eligibilityButton = document.querySelector(".eligibility-btn");
+let currentScholarshipPromise;
 
 function getScholarshipIdFromUrl() {
     const parameters = new URLSearchParams(window.location.search);
-    return parameters.get("id");
+    const cleanPath = window.location.pathname.match(/^\/scholarships\/(\d+)\/?$/);
+    return cleanPath ? cleanPath[1] : parameters.get("id");
 }
 
-async function getCurrentScholarship() {
-    const id = getScholarshipIdFromUrl();
+function getCurrentScholarship() {
+    if (!currentScholarshipPromise) {
+        currentScholarshipPromise = (async () => {
+            const id = getScholarshipIdFromUrl();
+            if (id === null) {
+                const scholarships = await getScholarships(false);
+                return scholarships.length > 0 ? scholarships[0] : null;
+            }
 
-    if (id === null) {
-        const scholarships = await getScholarships(false);
-        return scholarships.length > 0 ? scholarships[0] : null;
+            try {
+                return await apiRequest("/scholarships/list.php?id=" + encodeURIComponent(id));
+            } catch (error) {
+                return null;
+            }
+        })();
     }
 
-    try {
-        return await apiRequest("/scholarships/list.php?id=" + encodeURIComponent(id));
-    } catch (error) {
-        return null;
-    }
+    return currentScholarshipPromise;
 }
 
 function fillList(listElement, values) {
@@ -173,7 +180,8 @@ eligibilityButton.addEventListener("click", async function () {
         return;
     }
 
-    window.location.href = "/SCHOOlar/User/user-eligibility.html?id=" + encodeURIComponent(scholarship.id);
+    window.schoolarNavigation?.start();
+    window.location.href = "/eligibility/" + encodeURIComponent(scholarship.id);
 });
 
 displayScholarship();

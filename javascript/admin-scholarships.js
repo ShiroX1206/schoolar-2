@@ -10,6 +10,7 @@ const searchInput = document.getElementById("search-input");
 const statusFilter = document.getElementById("status-filter");
 const municipalityDropdown = document.getElementById("field-municipality");
 const barangayDropdown = document.getElementById("field-barangay");
+const criteriaEditor = document.getElementById("criteria-editor");
 
 let editingScholarshipId = "";
 let allScholarships = [];
@@ -22,6 +23,7 @@ function closeModal() {
   modalOverlay.classList.remove("open");
   scholarshipForm.reset();
   editingScholarshipId = "";
+  criteriaEditor.hidden = true;
   document.getElementById("modal-title").textContent = "Add Scholarship";
   barangayDropdown.innerHTML = '<option value="">Any barangay</option>';
   barangayDropdown.disabled = true;
@@ -286,6 +288,10 @@ function editScholarship(id) {
     scholarship.courseScope || "";
   document.getElementById("field-residency").checked =
     scholarship.residency === true;
+  criteriaEditor.hidden = !scholarship.criteria_updated_by;
+  criteriaEditor.textContent = scholarship.criteria_updated_by
+    ? "Rules last saved by " + scholarship.criteria_updated_by
+    : "";
   setCheckedYearLevels(scholarship.yearLevels || []);
 
   municipalityDropdown.value = scholarship.municipality_code || "";
@@ -358,6 +364,7 @@ async function loadBarangays(cityCode) {
 addScholarshipButton.addEventListener("click", function () {
   editingScholarshipId = "";
   scholarshipForm.reset();
+  criteriaEditor.hidden = true;
   document.getElementById("modal-title").textContent = "Add Scholarship";
   barangayDropdown.innerHTML = '<option value="">Any barangay</option>';
   barangayDropdown.disabled = true;

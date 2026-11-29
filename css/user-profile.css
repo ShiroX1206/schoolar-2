@@ -75,6 +75,8 @@ body {
 .form-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: space-between;
   margin-bottom: 25px;
 }
@@ -82,16 +84,44 @@ body {
 .form-head-left {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .form-head img {
   width: 65px;
   height: 65px;
-  border: 1.5px solid black;
+  flex: none;
+  border: 1px solid #d7e1ed;
   border-radius: 50%;
   object-fit: cover;
   margin-right: 15px;
 }
+
+.form-head .profile-photo-placeholder {
+  padding: 18px;
+  background: #eff5ff;
+  object-fit: contain;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+}
+
+.photo-actions button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #2458bc;
+  font: 600 .85rem Inter, "Segoe UI", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.photo-actions button:disabled { cursor: wait; opacity: .55; }
+.photo-status { color: #42546a; font-size: .8rem; }
 
 .form-head h3 {
   color: #1f2937;

@@ -1,7 +1,7 @@
 -- SCHOOLar database schema
 -- Import this in phpMyAdmin, or run:
 --   mysql -u root -p < schoolar_schema.sql
--- Safe to re-run: it drops and recreates the tables each time.
+-- For a fresh database only. This file replaces existing tables.
 
 CREATE DATABASE IF NOT EXISTS schoolar_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -14,8 +14,11 @@ DROP TABLE IF EXISTS remember_tokens;
 DROP TABLE IF EXISTS notifications;
 DROP TABLE IF EXISTS viewed_scholarships;
 DROP TABLE IF EXISTS saved_scholarships;
+DROP TABLE IF EXISTS eligibility_results;
 DROP TABLE IF EXISTS eligibility_criteria;
 DROP TABLE IF EXISTS scholarships;
+DROP TABLE IF EXISTS admins;
+DROP TABLE IF EXISTS student_profile_photos;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS courses;
 DROP TABLE IF EXISTS schools;
@@ -41,7 +44,7 @@ CREATE TABLE courses (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------
--- Users — students and admins share this table, split by `role`.
+-- Students and administrators use separate account tables.
 -- gwa: 1.0-5.0 scale (matches the registration form).
 -- annual_family_income: pesos per year.
 -- municipality_code / barangay_code: PSGC codes, same ones the
@@ -65,8 +68,24 @@ CREATE TABLE users (
   profile_photo VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT chk_users_student_role CHECK (role = 'user'),
   FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE SET NULL,
   FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE student_profile_photos (
+  user_id INT PRIMARY KEY,
+  image MEDIUMBLOB NOT NULL,
+  CONSTRAINT fk_student_profile_photo_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------
@@ -91,7 +110,7 @@ CREATE TABLE scholarships (
   created_by INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_scholarships_created_by_admin FOREIGN KEY (created_by) REFERENCES admins(id) ON DELETE SET NULL,
   INDEX idx_status_deadline (status, deadline)
 ) ENGINE=InnoDB;
 
@@ -101,6 +120,7 @@ CREATE TABLE scholarships (
 CREATE TABLE eligibility_criteria (
   id INT AUTO_INCREMENT PRIMARY KEY,
   scholarship_id INT NOT NULL,
+  updated_by_admin_id INT,
   min_gwa DECIMAL(3,2),
   max_gwa DECIMAL(3,2),
   max_annual_income DECIMAL(12,2),
@@ -109,7 +129,24 @@ CREATE TABLE eligibility_criteria (
   year_levels JSON,
   course_scope JSON,
   residency_required BOOLEAN DEFAULT FALSE,
-  FOREIGN KEY (scholarship_id) REFERENCES scholarships(id) ON DELETE CASCADE
+  UNIQUE KEY uq_eligibility_scholarship (scholarship_id),
+  FOREIGN KEY (scholarship_id) REFERENCES scholarships(id) ON DELETE CASCADE,
+  CONSTRAINT fk_eligibility_updated_by_admin FOREIGN KEY (updated_by_admin_id) REFERENCES admins(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- The latest explicit check for each student and scholarship.
+CREATE TABLE eligibility_results (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  scholarship_id INT NOT NULL,
+  status ENUM('eligible', 'not_eligible', 'incomplete', 'criteria_unavailable') NOT NULL,
+  checks_json JSON NOT NULL,
+  checked_at DATETIME(6) NOT NULL,
+  UNIQUE KEY uq_eligibility_result_student_scholarship (user_id, scholarship_id),
+  KEY idx_eligibility_result_recent (checked_at, id),
+  KEY idx_eligibility_result_scholarship_recent (scholarship_id, checked_at, id),
+  CONSTRAINT fk_eligibility_result_student FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_eligibility_result_scholarship FOREIGN KEY (scholarship_id) REFERENCES scholarships(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------
@@ -263,12 +300,11 @@ INSERT INTO courses (id, school_id, name, code) VALUES
 -- ---------------------------------------------------------------
 
 -- Email : admin@schoolar.local | Password: admin123
-INSERT INTO users (full_name, email, password_hash, role)
+INSERT INTO admins (full_name, email, password_hash)
 VALUES (
   'SCHOOLar Admin',
   'admin@schoolar.local',
-  '$2y$10$7/NHSaX4uIiTA7ctSUHH5OZnDJwrps.itzCOz9ivlw6qy2hoR2fWi',
-  'admin'
+  '$2y$10$7/NHSaX4uIiTA7ctSUHH5OZnDJwrps.itzCOz9ivlw6qy2hoR2fWi'
 );
 
 

@@ -4,7 +4,7 @@ require_once __DIR__ . "/../config/response.php";
 require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/../scholarships/helpers.php";
 
-requireAdmin();
+requireAdmin($conn);
 
 $method = $_SERVER["REQUEST_METHOD"];
 
@@ -53,29 +53,48 @@ function validateScholarship($data)
         return "Maximum annual income cannot be negative.";
     }
 
+    foreach (["min_gwa", "max_gwa"] as $field) {
+        $value = numberOrNull($criteria[$field] ?? null);
+        if ($value !== null && ((float)$value < 1 || (float)$value > 5)) {
+            return "GWA limits must be between 1.00 and 5.00.";
+        }
+    }
+    foreach (["min_age", "max_age"] as $field) {
+        $value = numberOrNull($criteria[$field] ?? null);
+        if ($value !== null && ((float)$value < 0 || (int)$value != (float)$value)) {
+            return "Age limits must be whole numbers of years.";
+        }
+    }
+    if (!empty($criteria["residency_required"]) && empty($data["barangay_code"]) && empty($data["municipality_code"])) {
+        return "Select a municipality or barangay for the residency requirement.";
+    }
+
     return "";
 }
 
-function saveCriteria($conn, $scholarshipId, $criteria)
+function saveCriteria($conn, $scholarshipId, $criteria, $adminId)
 {
-    $delete = $conn->prepare("DELETE FROM eligibility_criteria WHERE scholarship_id = ?");
-    $delete->bind_param("i", $scholarshipId);
-    $delete->execute();
-    $delete->close();
-
     $minGwa = numberOrNull(isset($criteria["min_gwa"]) ? $criteria["min_gwa"] : null);
     $maxGwa = numberOrNull(isset($criteria["max_gwa"]) ? $criteria["max_gwa"] : null);
     $maxIncome = numberOrNull(isset($criteria["max_annual_income"]) ? $criteria["max_annual_income"] : null);
     $minAge = numberOrNull(isset($criteria["min_age"]) ? $criteria["min_age"] : null);
     $maxAge = numberOrNull(isset($criteria["max_age"]) ? $criteria["max_age"] : null);
-    $yearLevels = isset($criteria["year_levels"]) && is_array($criteria["year_levels"]) ? $criteria["year_levels"] : array();
-    $courseScope = isset($criteria["course_scope"]) && is_array($criteria["course_scope"]) ? $criteria["course_scope"] : array();
+    $yearLevels = eligibilityOptions($criteria["year_levels"] ?? []);
+    $courseScope = eligibilityOptions($criteria["course_scope"] ?? []);
     $residency = !empty($criteria["residency_required"]) ? 1 : 0;
     $yearJson = json_encode($yearLevels);
     $courseJson = json_encode($courseScope);
 
-    $stmt = $conn->prepare("INSERT INTO eligibility_criteria (scholarship_id, min_gwa, max_gwa, max_annual_income, min_age, max_age, year_levels, course_scope, residency_required) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("isssssssi", $scholarshipId, $minGwa, $maxGwa, $maxIncome, $minAge, $maxAge, $yearJson, $courseJson, $residency);
+    $stmt = $conn->prepare(
+        "INSERT INTO eligibility_criteria
+            (scholarship_id, min_gwa, max_gwa, max_annual_income, min_age, max_age, year_levels, course_scope, residency_required, updated_by_admin_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE min_gwa = VALUES(min_gwa), max_gwa = VALUES(max_gwa),
+            max_annual_income = VALUES(max_annual_income), min_age = VALUES(min_age), max_age = VALUES(max_age),
+            year_levels = VALUES(year_levels), course_scope = VALUES(course_scope),
+            residency_required = VALUES(residency_required), updated_by_admin_id = VALUES(updated_by_admin_id)"
+    );
+    $stmt->bind_param("isssssssii", $scholarshipId, $minGwa, $maxGwa, $maxIncome, $minAge, $maxAge, $yearJson, $courseJson, $residency, $adminId);
     $stmt->execute();
     $stmt->close();
 }
@@ -91,7 +110,7 @@ function notifyUsersOfNewScholarship($conn, $scholarshipId, $scholarshipName)
         $message = $scholarshipName . " was just added. Check if you are eligible.";
         $type = "new_match";
 
-        $stmt = $conn->prepare("INSERT INTO notifications (user_id, scholarship_id, type, title, message) SELECT id, ?, ?, ?, ? FROM users WHERE role = 'user'");
+        $stmt = $conn->prepare("INSERT INTO notifications (user_id, scholarship_id, type, title, message) SELECT id, ?, ?, ?, ? FROM users");
         $stmt->bind_param("isss", $scholarshipId, $type, $title, $message);
         $stmt->execute();
         $stmt->close();
@@ -102,11 +121,19 @@ function notifyUsersOfNewScholarship($conn, $scholarshipId, $scholarshipName)
 }
 
 if ($method === "GET") {
-    $result = $conn->query("SELECT * FROM scholarships ORDER BY updated_at DESC");
+    $result = $conn->query(
+        "SELECT s.*, a.full_name AS criteria_updated_by
+         FROM scholarships s
+         LEFT JOIN eligibility_criteria e ON e.scholarship_id = s.id
+         LEFT JOIN admins a ON a.id = e.updated_by_admin_id
+         ORDER BY s.updated_at DESC"
+    );
     $items = array();
 
     while ($row = $result->fetch_assoc()) {
-        $items[] = formatScholarship($conn, $row);
+        $scholarship = formatScholarship($conn, $row);
+        $scholarship["criteria_updated_by"] = $row["criteria_updated_by"];
+        $items[] = $scholarship;
     }
 
     sendResponse($items);
@@ -138,6 +165,7 @@ if ($method === "POST" || $method === "PUT") {
     $contactEmail = !empty($data["contact_email"]) ? $data["contact_email"] : null;
     $contactPhone = !empty($data["contact_phone"]) ? $data["contact_phone"] : null;
     $criteria = isset($data["criteria"]) && is_array($data["criteria"]) ? $data["criteria"] : array();
+    $adminId = (int)$_SESSION["user_id"];
     $id = 0;
 
     if ($method === "PUT") {
@@ -162,10 +190,8 @@ if ($method === "POST" || $method === "PUT") {
 
     try {
         if ($method === "POST") {
-            $createdBy = (int)$_SESSION["user_id"];
-
             $stmt = $conn->prepare("INSERT INTO scholarships (name, provider_name, benefits, requirements, deadline, status, municipality_code, barangay_code, municipality_name, barangay_name, contact_email, contact_phone, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssssssssssssi", $name, $provider, $benefits, $requirements, $deadline, $status, $municipalityCode, $barangayCode, $municipalityName, $barangayName, $contactEmail, $contactPhone, $createdBy);
+            $stmt->bind_param("ssssssssssssi", $name, $provider, $benefits, $requirements, $deadline, $status, $municipalityCode, $barangayCode, $municipalityName, $barangayName, $contactEmail, $contactPhone, $adminId);
             $stmt->execute();
             $id = $stmt->insert_id;
             $stmt->close();
@@ -176,7 +202,7 @@ if ($method === "POST" || $method === "PUT") {
             $stmt->close();
         }
 
-        saveCriteria($conn, $id, $criteria);
+        saveCriteria($conn, $id, $criteria, $adminId);
         $conn->commit();
 
         if ($method === "POST" && $status === "available") {

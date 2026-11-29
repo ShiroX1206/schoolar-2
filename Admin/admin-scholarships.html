@@ -2,28 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Manage Scholarships</title>
-    <link
-      rel="shortcut icon"
-      href="/SCHOOlar/images/logo.ico"
-      type="image/x-icon"
-    />
+        <meta name="description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/admin/scholarships" />
+    <meta property="og:title" content="Manage scholarships | SCHOOlar" />
+    <meta property="og:description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/admin/scholarships" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manage scholarships | SCHOOlar" />
+    <meta name="twitter:description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link rel="stylesheet" href="/SCHOOlar/css/admin-scholarships.css" />
+    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
+  <body class="schoolar-app">
     <!-- Sidebar -->
     <aside class="sidebar">
       <h2>SCHOOlar</h2>
       <nav>
-        <a href="/SCHOOlar/Admin/admin-dashboard.html"
+        <a href="/admin"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Dashboard</a
         >
-        <a href="/SCHOOlar/Admin/admin-scholarships.html" class="active"
+        <a href="/admin/scholarships" class="active"
           ><img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" /> Manage
           Scholarships</a
         >
-        <a href="/SCHOOlar/index.html" class="logout-link"
+        <a href="/" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
@@ -127,86 +147,91 @@
           </div>
 
           <hr class="section-divider" />
-          <h4>Eligibility Criteria</h4>
-          <p class="hint">
-            Leave a field blank to skip that check. This is what the Eligibility
-            Checker will compare a student's profile against.
-          </p>
+          <section class="criteria-settings" aria-labelledby="eligibility-criteria-heading">
+            <h4 id="eligibility-criteria-heading">Eligibility checker rules</h4>
+            <p class="hint">
+              Students see these limits and how their saved profile compares.
+              Leave a field blank to skip that check.
+            </p>
+            <p id="criteria-editor" class="hint criteria-editor" hidden></p>
 
-          <div class="field-row">
+            <div class="field-row">
+              <div class="field">
+                <label for="field-min-gwa">Min GWA (best)</label>
+                <input
+                  type="number"
+                  id="field-min-gwa"
+                  min="1"
+                  max="5"
+                  step="0.01"
+                  placeholder="1.00"
+                />
+              </div>
+              <div class="field">
+                <label for="field-max-gwa">Max GWA (worst allowed)</label>
+                <input
+                  type="number"
+                  id="field-max-gwa"
+                  min="1"
+                  max="5"
+                  step="0.01"
+                  placeholder="2.50"
+                />
+              </div>
+            </div>
+
             <div class="field">
-              <label for="field-min-gwa">Min GWA (best)</label>
+              <label for="field-max-income">Maximum annual family income (₱)</label>
               <input
                 type="number"
-                id="field-min-gwa"
-                min="1"
-                max="5"
+                id="field-max-income"
+                min="0"
                 step="0.01"
-                placeholder="1.00"
+                placeholder="e.g. 15000"
               />
+              <p class="hint">Students at or below this amount meet the income rule.</p>
             </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="field-min-age">Min Age</label>
+                <input type="number" id="field-min-age" min="0" />
+              </div>
+              <div class="field">
+                <label for="field-max-age">Max Age</label>
+                <input type="number" id="field-max-age" min="0" />
+              </div>
+            </div>
+
             <div class="field">
-              <label for="field-max-gwa">Max GWA (worst allowed)</label>
+              <label>Eligible Year Levels</label>
+              <div class="checkbox-group" id="year-level-checkboxes">
+                <label><input type="checkbox" value="1st Year" /> 1st Year</label>
+                <label><input type="checkbox" value="2nd Year" /> 2nd Year</label>
+                <label><input type="checkbox" value="3rd Year" /> 3rd Year</label>
+                <label><input type="checkbox" value="4th Year" /> 4th Year</label>
+                <label><input type="checkbox" value="5th Year" /> 5th Year</label>
+              </div>
+              <p class="hint">None checked = open to every year level.</p>
+            </div>
+
+            <div class="field">
+              <label for="field-course-scope">Course Scope</label>
               <input
-                type="number"
-                id="field-max-gwa"
-                min="1"
-                max="5"
-                step="0.01"
-                placeholder="2.50"
+                type="text"
+                id="field-course-scope"
+                placeholder="e.g. Information Technology, Engineering (comma-separated)"
               />
+              <p class="hint">Leave blank for any course.</p>
             </div>
-          </div>
 
-          <div class="field">
-            <label for="field-max-income">Max Annual Family Income (₱)</label>
-            <input
-              type="number"
-              id="field-max-income"
-              min="0"
-              placeholder="e.g. 300000"
-            />
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="field-min-age">Min Age</label>
-              <input type="number" id="field-min-age" min="0" />
+            <div class="field checkbox-field">
+              <label>
+                <input type="checkbox" id="field-residency" />
+                Must be a resident of the barangay/municipality above
+              </label>
             </div>
-            <div class="field">
-              <label for="field-max-age">Max Age</label>
-              <input type="number" id="field-max-age" min="0" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Eligible Year Levels</label>
-            <div class="checkbox-group" id="year-level-checkboxes">
-              <label><input type="checkbox" value="1st Year" /> 1st Year</label>
-              <label><input type="checkbox" value="2nd Year" /> 2nd Year</label>
-              <label><input type="checkbox" value="3rd Year" /> 3rd Year</label>
-              <label><input type="checkbox" value="4th Year" /> 4th Year</label>
-              <label><input type="checkbox" value="5th Year" /> 5th Year</label>
-            </div>
-            <p class="hint">None checked = open to every year level.</p>
-          </div>
-
-          <div class="field">
-            <label for="field-course-scope">Course Scope</label>
-            <input
-              type="text"
-              id="field-course-scope"
-              placeholder="e.g. Information Technology, Engineering (comma-separated)"
-            />
-            <p class="hint">Leave blank for any course.</p>
-          </div>
-
-          <div class="field checkbox-field">
-            <label>
-              <input type="checkbox" id="field-residency" />
-              Must be a resident of the barangay/municipality above
-            </label>
-          </div>
+          </section>
 
           <div class="modal-actions">
             <button type="button" id="cancel-btn">Cancel</button>
@@ -216,20 +241,23 @@
       </div>
     </div>
 
-    <nav class="mobile-nav">
-      <a href="/SCHOOlar/Admin/admin-dashboard.html"
-        ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+    <nav class="mobile-nav schoolar-mobile-nav" aria-label="Administration">
+      <a href="/admin">
+        <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+        <span class="schoolar-nav-label">Dashboard</span>
       </a>
-      <a href="/SCHOOlar/Admin/admin-scholarships.html" class="active"
-        ><img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" />
+      <a href="/admin/scholarships" class="active" aria-current="page">
+        <img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" />
+        <span class="schoolar-nav-label">Scholarships</span>
       </a>
-      <a href="/SCHOOlar/index.html" class="logout-link"
-        ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" />
+      <a href="/" class="logout-link">
+        <img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" />
+        <span class="schoolar-nav-label">Log out</span>
       </a>
     </nav>
 
-    <script src="/SCHOOlar/javascript/auth-check.js"></script>
-    <script src="/SCHOOlar/javascript/frontend-data.js"></script>
-    <script src="/SCHOOlar/javascript/admin-scholarships.js"></script>
+    <script src="/SCHOOlar/javascript/auth-check.js?v=schoolar-nav-2"></script>
+    <script src="/SCHOOlar/javascript/frontend-data.js?v=schoolar-nav-2"></script>
+    <script src="/SCHOOlar/javascript/admin-scholarships.js?v=eligibility-1"></script>
   </body>
 </html>

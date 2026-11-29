@@ -66,22 +66,15 @@ function createScholarshipCard(scholarship) {
     card.appendChild(deadline);
     card.appendChild(status);
 
-    card.addEventListener("click", async function () {
-        try {
-            await apiRequest("/user/interactions.php?action=view", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    scholarship_id: Number(scholarship.id)
-                })
-            });
-        } catch (error) {
-            console.log("Could not record scholarship view.", error);
-        }
-
-        window.location.href = "/SCHOOlar/User/scholarship-detail.html?id=" + encodeURIComponent(scholarship.id);
+    card.addEventListener("click", function () {
+        fetch(API_BASE + "/user/interactions.php?action=view", {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scholarship_id: Number(scholarship.id) })
+        }).catch(error => console.log("Could not record scholarship view.", error));
+        window.schoolarNavigation?.start();
+        window.location.href = "/scholarships/" + encodeURIComponent(scholarship.id);
     });
 
     return card;

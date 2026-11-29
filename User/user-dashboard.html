@@ -2,57 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Dashboard</title>
-    <link rel="stylesheet" href="/SCHOOlar/css/user-dashboard.css" />
-    <link
-      rel="shortcut icon"
-      href="/SCHOOlar/images/logo.ico"
-      type="image/x-icon"
-    />
+        <meta name="description" content="View scholarship opportunities, announcements, and your account details in the SCHOOlar student dashboard, then continue to search, save, and check eligibility." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/dashboard" />
+    <meta property="og:title" content="Student dashboard | SCHOOlar" />
+    <meta property="og:description" content="View scholarship opportunities, announcements, and your account details in the SCHOOlar student dashboard, then continue to search, save, and check eligibility." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/dashboard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Student dashboard | SCHOOlar" />
+    <meta name="twitter:description" content="View scholarship opportunities, announcements, and your account details in the SCHOOlar student dashboard, then continue to search, save, and check eligibility." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="stylesheet" href="/SCHOOlar/css/user-dashboard.css?v=dashboard-layout-3" />
+    <link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
+  <body class="schoolar-app">
     <!-- Desktop Sidebar -->
     <aside class="sidebar">
-      <h2>SCHOOlar</h2>
+      <a class="sidebar-brand" href="/dashboard" aria-label="SCHOOlar home">SCHOOlar</a>
+      <a class="sidebar-user" href="/profile" aria-label="Open student profile">
+        <span class="sidebar-avatar">
+          <img id="sidebar-profile-photo" alt="" hidden />
+          <span id="sidebar-profile-fallback" aria-hidden="true"></span>
+        </span>
+        <span class="sidebar-user-copy">
+          <span id="sidebar-profile-name" class="sidebar-user-name">Student</span>
+          <span class="sidebar-user-label">Student profile</span>
+        </span>
+        <span class="sidebar-user-arrow" aria-hidden="true">↗</span>
+      </a>
       <nav>
-        <a href="/SCHOOlar/User/user-dashboard.html" class="active"
+        <a href="/dashboard" class="active" aria-current="page"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Home</a
         >
-        <a href="/SCHOOlar/User/user-search.html"
+        <a href="/search"
           ><img src="/SCHOOlar/icons/icons8-search-30.png" alt="" /> Find
           Scholarships</a
         >
-        <a href="/SCHOOlar/User/user-nearby.html">
+        <a href="/nearby">
           <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />Nearby</a
         >
-        <a href="/SCHOOlar/User/user-saved.html"
+        <a href="/saved"
           ><img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" /> Saved</a
         >
-        <a href="/SCHOOlar/User/user-profile.html"
+        <a href="/profile"
           ><img src="/SCHOOlar/icons/icons8-profile-30.png" alt="" /> Profile</a
         >
-        <a href="/SCHOOlar/index.html" class="logout-link"
+        <a href="/" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
     </aside>
 
-    <div class="main-content">
+    <main class="main-content">
       <div class="flex-container">
         <div class="header-section">
           <div class="profile">
-            <img src="/SCHOOlar/images/user.jpg" alt="Profile" />
-            <h3 id="name">Adrian James Padilla</h3>
+            <a class="dashboard-avatar" href="/profile" aria-label="Your profile">
+              <img id="dashboard-photo" alt="" hidden />
+              <span id="dashboard-initials" aria-hidden="true"></span>
+            </a>
+            <div class="dashboard-profile-text">
+              <p class="dashboard-greeting dashboard-mobile-only">Welcome back</p>
+              <h3 id="name">Student</h3>
+            </div>
           </div>
-          <a href="/SCHOOlar/User/user-notif.html">
+          <a class="dashboard-notifications" href="/notifications" aria-label="Notifications">
             <img
               src="/SCHOOlar/icons/icons8-notification-30.png"
-              alt="notif-icon"
+              alt=""
             />
           </a>
         </div>
@@ -63,38 +100,49 @@
             Browse available scholarships and check which opportunities match
             your student profile.
           </p>
+          <a class="dashboard-announcement-link dashboard-mobile-only" href="/search">Explore scholarships <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="scholarsihp-section">
-          <h3>Scholarships near you</h3>
-          <div class="scholarship-card" data-id="1">
-            <p>Loading available scholarships...</p>
+          <div class="dashboard-scholarships-heading">
+            <h3>Available scholarships</h3>
+            <a class="dashboard-nearby-link dashboard-mobile-only" href="/nearby">Near me</a>
+          </div>
+          <div id="dashboard-scholarships">
+            <div class="scholarship-card dashboard-scholarships-status is-loading" role="status">
+              <p>Loading available scholarships…</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
     <!-- Mobile Bottom Navigation -->
-    <nav class="mobile-nav">
-      <a href="/SCHOOlar/User/user-dashboard.html" class="active"
-        ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+    <nav class="mobile-nav schoolar-mobile-nav" aria-label="Student navigation">
+      <a href="/dashboard" class="active" aria-label="Home" aria-current="page">
+        <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+        <span class="dashboard-mobile-only">Home</span>
       </a>
-      <a href="/SCHOOlar/User/user-search.html"
-        ><img src="/SCHOOlar/icons/icons8-search-30.png" alt="" />
+      <a href="/search" aria-label="Find scholarships">
+        <img src="/SCHOOlar/icons/icons8-search-30.png" alt="" />
+        <span class="dashboard-mobile-only">Find</span>
       </a>
-      <a href="/SCHOOlar/User/user-nearby.html"
-        ><img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />
+      <a href="/nearby" aria-label="Nearby">
+        <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />
+        <span class="dashboard-mobile-only">Nearby</span>
       </a>
-      <a href="/SCHOOlar/User/user-saved.html"
-        ><img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" />
+      <a href="/saved" aria-label="Saved">
+        <img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" />
+        <span class="dashboard-mobile-only">Saved</span>
       </a>
-      <a href="/SCHOOlar/User/user-setting.html"
-        ><img src="/SCHOOlar/icons/icons8-setting-30.png" alt="" />
+      <a href="/settings" aria-label="Settings">
+        <img src="/SCHOOlar/icons/icons8-setting-30.png" alt="" />
+        <span class="dashboard-mobile-only">Settings</span>
       </a>
     </nav>
 
-    <script src="/SCHOOlar/javascript/auth-check.js"></script>
-    <script src="/SCHOOlar/javascript/frontend-data.js"></script>
-    <script src="/SCHOOlar/javascript/user-dashboard.js"></script>
+    <script src="/SCHOOlar/javascript/auth-check.js?v=schoolar-nav-2"></script>
+    <script src="/SCHOOlar/javascript/frontend-data.js?v=schoolar-nav-2"></script>
+    <script src="/SCHOOlar/javascript/user-dashboard.js?v=dashboard-layout-3"></script>
   </body>
 </html>

@@ -3,28 +3,52 @@
 
 session_start();
 
-function requireLogin()
+function getSessionAccount($conn)
+{
+    if (!isset($_SESSION["user_id"])) {
+        return null;
+    }
+
+    $sql = match ($_SESSION["role"] ?? null) {
+        "admin" => "SELECT id, full_name, email, 'admin' AS role FROM admins WHERE id = ?",
+        "user" => "SELECT id, full_name, email, 'user' AS role FROM users WHERE id = ?",
+        default => null
+    };
+    if ($sql === null) {
+        return null;
+    }
+
+    $id = (int)$_SESSION["user_id"];
+    $statement = $conn->prepare($sql);
+    $statement->bind_param("i", $id);
+    $statement->execute();
+    $account = $statement->get_result()->fetch_assoc();
+    $statement->close();
+    return $account;
+}
+
+function requireAccountRole($conn, $role, $error)
 {
     if (!isset($_SESSION["user_id"])) {
         sendResponse(array("error" => "Login required."), 401);
     }
-}
-
-function requireAdmin()
-{
-    requireLogin();
-
-    if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "admin") {
-        sendResponse(array("error" => "Admin login required."), 403);
+    if (($_SESSION["role"] ?? null) !== $role) {
+        sendResponse(array("error" => $error), 403);
+    }
+    if (getSessionAccount($conn) === null) {
+        $_SESSION = array();
+        session_destroy();
+        sendResponse(array("error" => "Login required."), 401);
     }
 }
 
-function requireUser()
+function requireAdmin($conn)
 {
-    requireLogin();
+    requireAccountRole($conn, "admin", "Admin login required.");
+}
 
-    if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "user") {
-        sendResponse(array("error" => "User login required."), 403);
-    }
+function requireUser($conn)
+{
+    requireAccountRole($conn, "user", "User login required.");
 }
 ?>

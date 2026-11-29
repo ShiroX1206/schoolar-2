@@ -5,8 +5,11 @@
 // The token works once and expires after 15 minutes.
 // The new password is saved as a hash, never as plain text.
 
-require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
+if (getenv("SCHOOLAR_DISABLE_BIRTHDATE_RESET") === "true") {
+    sendResponse(array("error" => "Online password recovery is unavailable. Contact your SCHOOlar administrator."), 403);
+}
+require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/remember.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
@@ -52,7 +55,7 @@ try {
     // Do all the changes together, so either everything is saved or nothing is.
     $conn->begin_transaction();
 
-    $stmt = $conn->prepare("UPDATE users SET password_hash = ? WHERE id = ? AND role = 'user'");
+    $stmt = $conn->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
     $stmt->bind_param("si", $newHash, $userId);
     $stmt->execute();
     $stmt->close();

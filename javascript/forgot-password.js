@@ -4,6 +4,8 @@
 
 const verifyForm = document.getElementById("verify-form");
 const resetForm = document.getElementById("reset-form");
+const verifyPanel = document.getElementById("verify-panel");
+const resetPanel = document.getElementById("reset-panel");
 const successCard = document.getElementById("success-card");
 const verifyError = document.getElementById("error-msg");
 const resetError = document.getElementById("reset-error-msg");
@@ -49,6 +51,7 @@ async function postJson(url, body) {
 
 verifyForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (verifyButton.disabled) return;
     clearError(verifyError);
 
     const email = document.getElementById("email").value.trim();
@@ -70,6 +73,7 @@ verifyForm.addEventListener("submit", async function (event) {
     }
 
     verifyButton.disabled = true;
+    verifyButton.setAttribute("aria-busy", "true");
     verifyButton.textContent = "Checking...";
 
     try {
@@ -84,19 +88,23 @@ verifyForm.addEventListener("submit", async function (event) {
             data.minutes_valid +
             " minutes.";
 
+        verifyPanel.hidden = true;
         verifyForm.hidden = true;
+        resetPanel.hidden = false;
         resetForm.hidden = false;
         document.getElementById("new-password").focus();
     } catch (error) {
         showError(verifyError, error.message);
     } finally {
         verifyButton.disabled = false;
+        verifyButton.removeAttribute("aria-busy");
         verifyButton.textContent = "Verify identity";
     }
 });
 
 resetForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (resetButton.disabled) return;
     clearError(resetError);
 
     const newPassword = document.getElementById("new-password").value;
@@ -118,6 +126,7 @@ resetForm.addEventListener("submit", async function (event) {
     }
 
     resetButton.disabled = true;
+    resetButton.setAttribute("aria-busy", "true");
     resetButton.textContent = "Saving...";
 
     try {
@@ -127,12 +136,16 @@ resetForm.addEventListener("submit", async function (event) {
             confirm_password: confirmPassword
         });
 
+        resetPanel.hidden = true;
         resetForm.hidden = true;
+        document.getElementById("recovery-footer").hidden = true;
         successCard.hidden = false;
+        document.getElementById("success-heading").focus();
     } catch (error) {
         showError(resetError, error.message);
     } finally {
         resetButton.disabled = false;
+        resetButton.removeAttribute("aria-busy");
         resetButton.textContent = "Change password";
     }
 });

@@ -3,140 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SCHOOlar</title>
-    <link
-      rel="shortcut icon"
-      href="/SCHOOlar/images/logo.ico"
-      type="image/x-icon"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
-    />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow-x: hidden;
-        background: linear-gradient(180deg, #c4e6ff 0%, #2f9cf2 100%);
-        font-family: "Inter", "Segoe UI", Arial, sans-serif;
-      }
-
-      html {
-        min-height: 100%;
-      }
-
-      .logo-container {
-        position: relative; /* circles measure their position from the logo */
-      }
-
-      .logo-container img {
-        display: block;
-        width: 250px;
-        max-width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        border-radius: 50%;
-      }
-
-      /* yellow circle: a bit bigger and higher, mostly tucked behind the logo */
-      .logo-container::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 82%;
-        aspect-ratio: 1;
-        left: 73%;
-        top: 14%;
-        border-radius: 50%;
-        background: linear-gradient(to top right, #e9bf33, #f7e26b);
-      }
-
-      /* big blue circle: moved up so it starts behind the logo, buttons sit on it */
-      .logo-container::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 132%;
-        aspect-ratio: 1;
-        left: -66%;
-        top: 66%;
-        border-radius: 50%;
-        background: linear-gradient(to top right, #1b5a8c, #3d9fe8);
-      }
-
-      .btns {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
-        margin-top: 20px;
-      }
-
-      .btns a {
-        width: 200px;
-        text-align: center;
-        background-color: blue;
-        padding: 15px 20px;
-        border-radius: 8px;
-        color: white;
-        text-decoration: none;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: clamp(1rem, 2vw, 1.2rem);
-        transition: background-color 0.3s ease;
-      }
-
-      .btns a:hover {
-        background-color: #1d4ed8;
-      }
-
-      @media (min-width: 768px) {
-        /* stop measuring from the logo; measure from the screen instead */
-        .logo-container {
-          position: static;
-        }
-
-        .logo-container::before,
-        .logo-container::after {
-          position: fixed;
-        }
-
-        /* yellow circle: right edge */
-        .logo-container::after {
-          width: 55vh;
-          left: auto;
-          right: -12vh;
-          top: 20vh;
-        }
-
-        /* blue circle: left edge */
-        .logo-container::before {
-          width: 65vh;
-          left: -20vh;
-          top: auto;
-          bottom: -8vh;
-        }
-      }
-    </style>
+    <title>SCHOOlar | Find Scholarships and Check Eligibility</title>
+        <meta name="description" content="Explore scholarships, save options to revisit, and compare your student profile with eligibility requirements using SCHOOlar, a platform for students." />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/" />
+    <meta property="og:title" content="SCHOOlar | Find Scholarships and Check Eligibility" />
+    <meta property="og:description" content="Explore scholarships, save options to revisit, and compare your student profile with eligibility requirements using SCHOOlar, a platform for students." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SCHOOlar | Find Scholarships and Check Eligibility" />
+    <meta name="twitter:description" content="Explore scholarships, save options to revisit, and compare your student profile with eligibility requirements using SCHOOlar, a platform for students." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/SCHOOlar/css/auth.css?v=home-role-choice-3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
-    <div class="container">
-      <div class="logo-container">
-        <img src="/SCHOOlar/images/schoolar.png" alt="SCHOOlar" />
-      </div>
-      <div class="btns">
-        <a href="/SCHOOlar/Admin/admin-login.html">admin </a>
-        <a href="/SCHOOlar/login.html">user</a>
-      </div>
-    </div>
+  <body class="auth-page auth-home">
+    <main class="auth-home-shell">
+      <header class="auth-home-header">
+        <a class="auth-home-brand" href="/">
+          <img src="/SCHOOlar/images/logo.png" alt="" width="40" height="40" />
+          <span>SCHOOlar</span>
+        </a>
+      </header>
+      <section class="auth-home-content">
+        <div class="auth-home-heading">
+          <h1>Welcome to SCHOOlar</h1>
+        </div>
+        <nav class="auth-home-links" aria-label="Choose a sign-in portal">
+          <a class="auth-role-button auth-role-student" href="/login">Student</a>
+          <a class="auth-role-button auth-role-admin" href="/admin/sign-in">Admin</a>
+        </nav>
+        <footer class="auth-footer">
+          <p>New to SCHOOlar? <a href="/register">Create an account</a></p>
+        </footer>
+      </section>
+    </main>
   </body>
 </html>

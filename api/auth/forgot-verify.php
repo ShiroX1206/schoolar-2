@@ -7,8 +7,11 @@
 // Wrong guesses are counted. Too many wrong guesses locks this step for a
 // while, so nobody can guess a birth date by trying again and again.
 
-require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
+if (getenv("SCHOOLAR_DISABLE_BIRTHDATE_RESET") === "true") {
+    sendResponse(array("error" => "Online password recovery is unavailable. Contact your SCHOOlar administrator."), 403);
+}
+require_once __DIR__ . "/../config/database.php";
 
 // Counts recent wrong guesses for this email and for this computer (IP address).
 function tooManyFailedAttempts($conn, $email, $ipAddress)
@@ -77,7 +80,7 @@ try {
     }
 
     // Only student accounts can use this page.
-    $stmt = $conn->prepare("SELECT id, birth_date FROM users WHERE email = ? AND role = 'user' LIMIT 1");
+    $stmt = $conn->prepare("SELECT id, birth_date FROM users WHERE email = ? LIMIT 1");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $user = $stmt->get_result()->fetch_assoc();

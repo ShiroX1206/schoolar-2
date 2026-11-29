@@ -4,7 +4,7 @@ require_once __DIR__ . "/../config/response.php";
 require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/../scholarships/helpers.php";
 
-requireUser();
+requireUser($conn);
 $userId = (int)$_SESSION["user_id"];
 $method = $_SERVER["REQUEST_METHOD"];
 $action = isset($_GET["action"]) ? $_GET["action"] : "";

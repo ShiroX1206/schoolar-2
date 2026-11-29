@@ -57,8 +57,8 @@ if (!is_numeric($income) || (float)$income < 0) {
     sendResponse(array("error" => "Annual family income cannot be negative."), 400);
 }
 
-$stmt = $conn->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
-$stmt->bind_param("s", $email);
+$stmt = $conn->prepare("SELECT email FROM users WHERE email = ? UNION ALL SELECT email FROM admins WHERE email = ? LIMIT 1");
+$stmt->bind_param("ss", $email, $email);
 $stmt->execute();
 $existingUser = $stmt->get_result()->fetch_assoc();
 $stmt->close();
@@ -88,12 +88,11 @@ if (!$course) {
 }
 
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-$role = "user";
 $gwaValue = (float)$gwa;
 $incomeValue = (float)$income;
 
-$stmt = $conn->prepare("INSERT INTO users (full_name, email, password_hash, role, birth_date, municipality_code, barangay_code, school_id, course_id, year_level, gwa, annual_family_income) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-$stmt->bind_param("ssssssssssdd", $name, $email, $passwordHash, $role, $birthDate, $municipality, $barangay, $schoolId, $courseId, $yearLevel, $gwaValue, $incomeValue);
+$stmt = $conn->prepare("INSERT INTO users (full_name, email, password_hash, birth_date, municipality_code, barangay_code, school_id, course_id, year_level, gwa, annual_family_income) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+$stmt->bind_param("sssssssssdd", $name, $email, $passwordHash, $birthDate, $municipality, $barangay, $schoolId, $courseId, $yearLevel, $gwaValue, $incomeValue);
 
 if (!$stmt->execute()) {
     $stmt->close();

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15366c" />
+    <title>Offline | SCHOOlar</title>
+        <meta name="description" content="Reconnect to the internet to sign in to SCHOOlar, browse available scholarship information, manage your student profile, and check eligibility requirements." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/offline" />
+    <meta property="og:title" content="Offline access | SCHOOlar" />
+    <meta property="og:description" content="Reconnect to the internet to sign in to SCHOOlar, browse available scholarship information, manage your student profile, and check eligibility requirements." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/offline" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offline access | SCHOOlar" />
+    <meta name="twitter:description" content="Reconnect to the internet to sign in to SCHOOlar, browse available scholarship information, manage your student profile, and check eligibility requirements." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/SCHOOlar/images/schoolar-icon-192.png" type="image/png" />
+    <link rel="stylesheet" href="/SCHOOlar/css/auth.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell auth-shell-compact">
+      <div class="auth-brand">
+        <img src="/SCHOOlar/images/logo.png" width="42" height="42" alt="" />
+        <span>SCHOOlar</span>
+      </div>
+      <h1>You’re offline</h1>
+      <p class="auth-description">Connect to the internet to sign in, view scholarships, or check your eligibility.</p>
+      <button type="button" class="auth-primary" id="retry">Try again</button>
+    </main>
+    <script>
+      document.getElementById("retry").addEventListener("click", () => {
+        if (/^\/offline\/?$/.test(window.location.pathname)) window.location.href = "/";
+        else window.location.reload();
+      });
+    </script>
+  </body>
+</html>

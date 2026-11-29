@@ -2,48 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Nearby Scholarship</title>
-    <link
-      rel="shortcut icon"
-      href="/SCHOOlar/images/logo.ico"
-      type="image/x-icon"
-    />
+        <meta name="description" content="Explore scholarship opportunities available near your municipality in SCHOOlar, then review their qualification details, deadlines, benefits, and contact information." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/nearby" />
+    <meta property="og:title" content="Scholarships near you | SCHOOlar" />
+    <meta property="og:description" content="Explore scholarship opportunities available near your municipality in SCHOOlar, then review their qualification details, deadlines, benefits, and contact information." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/nearby" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Scholarships near you | SCHOOlar" />
+    <meta name="twitter:description" content="Explore scholarship opportunities available near your municipality in SCHOOlar, then review their qualification details, deadlines, benefits, and contact information." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link rel="stylesheet" href="/SCHOOlar/css/user-nearby.css" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
+  <body class="schoolar-app">
     <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <h2>SCHOOlar</h2>
       <nav>
-        <a href="/SCHOOlar/User/user-dashboard.html"
+        <a href="/dashboard"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Home</a
         >
-        <a href="/SCHOOlar/User/user-search.html"
+        <a href="/search"
           ><img src="/SCHOOlar/icons/icons8-search-30.png" alt="" /> Find
           Scholarships</a
         >
-        <a href="/SCHOOlar/User/user-nearby.html" class="active">
+        <a href="/nearby" class="active">
           <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />Nearby</a
         >
-        <a href="/SCHOOlar/User/user-saved.html"
+        <a href="/saved"
           ><img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" /> Saved</a
         >
-        <a href="/SCHOOlar/User/user-profile.html"
+        <a href="/profile"
           ><img src="/SCHOOlar/icons/icons8-profile-30.png" alt="" /> Profile</a
         >
-        <a href="/SCHOOlar/index.html" class="logout-link"
+        <a href="/" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
     </aside>
 
     <div class="main-content">
-      <a href="/SCHOOlar/User/user-dashboard.html" id="back-btn">
+      <a href="/dashboard" id="back-btn">
         <img src="/SCHOOlar/icons/icons8-back-30.png" alt="" />
       </a>
       <div class="container">
@@ -74,25 +94,30 @@
     </div>
 
 
-    <nav class="mobile-nav">
-      <a href="/SCHOOlar/User/user-dashboard.html"
-        ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+    <nav class="mobile-nav schoolar-mobile-nav" aria-label="Student navigation">
+      <a href="/dashboard">
+        <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
+        <span class="schoolar-nav-label">Home</span>
       </a>
-      <a href="/SCHOOlar/User/user-search.html"
-        ><img src="/SCHOOlar/icons/icons8-search-30.png" alt="" />
+      <a href="/search">
+        <img src="/SCHOOlar/icons/icons8-search-30.png" alt="" />
+        <span class="schoolar-nav-label">Find</span>
       </a>
-      <a href="/SCHOOlar/User/user-nearby.html" class="active"
-        ><img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />
+      <a href="/nearby" class="active" aria-current="page">
+        <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />
+        <span class="schoolar-nav-label">Nearby</span>
       </a>
-      <a href="/SCHOOlar/User/user-saved.html"
-        ><img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" />
+      <a href="/saved">
+        <img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" />
+        <span class="schoolar-nav-label">Saved</span>
       </a>
-      <a href="/SCHOOlar/User/user-setting.html"
-        ><img src="/SCHOOlar/icons/icons8-setting-30.png" alt="" />
+      <a href="/settings">
+        <img src="/SCHOOlar/icons/icons8-setting-30.png" alt="" />
+        <span class="schoolar-nav-label">Settings</span>
       </a>
     </nav>
-      <script src="/SCHOOlar/javascript/auth-check.js"></script>
-    <script src="/SCHOOlar/javascript/frontend-data.js"></script>
+      <script src="/SCHOOlar/javascript/auth-check.js?v=schoolar-nav-2"></script>
+    <script src="/SCHOOlar/javascript/frontend-data.js?v=schoolar-nav-2"></script>
     <script src="/SCHOOlar/javascript/user-nearby.js"></script>
   </body>
 </html>

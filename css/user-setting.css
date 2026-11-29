@@ -115,6 +115,13 @@ body {
   border: 1.5px solid black;
 }
 
+.avatar img.avatar-placeholder {
+  padding: 24px;
+  border-color: #c4d7fa;
+  background: #eff5ff;
+  object-fit: contain;
+}
+
 .user-name {
   font-size: clamp(1rem, 2vw, 1.2rem);
 }

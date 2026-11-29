@@ -3,137 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Login</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(180deg, #ffffff 0%, #a8dcf0 100%);
-        font-family: system-ui, sans-serif;
-        padding: 20px;
-      }
-
-      form {
-        width: min(400px, 100%);
-        background: white;
-        padding: 40px 30px;
-        border-radius: 15px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      }
-
-      .logo-container {
-        text-align: center;
-        margin-bottom: 15px;
-      }
-
-      .logo-container img {
-        width: 130px;
-        max-width: 250px;
-        border-radius: 50%;
-        height: auto;
-      }
-
-      .badge {
-        display: block;
-        text-align: center;
-        color: #2563eb;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        margin-bottom: 25px;
-        font-size: clamp(0.85rem, 1vw, 0.95rem);
-      }
-
-      .input-fields {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .input-fields input[type="text"],
-      .input-fields input[type="email"],
-      .input-fields input[type="password"] {
-        width: 100%;
-        padding: 12px 15px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        font-size: 1rem;
-        outline: none;
-        transition: 0.3s;
-      }
-
-      .input-fields input[type="text"]:focus,
-      .input-fields input[type="email"]:focus,
-      .input-fields input[type="password"]:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
-      }
-
-      .error-msg {
-        display: none;
-        color: #dc2626;
-        font-size: 0.85rem;
-      }
-
-      .error-msg.show {
-        display: block;
-      }
-
-      #login-btn {
-        display: block;
-        width: 100%;
-        text-align: center;
-        background: #2563eb;
-        color: white;
-        border: none;
-        text-decoration: none;
-        padding: 12px;
-        border-radius: 8px;
-        font-weight: bold;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      #login-btn:hover {
-        background: #1d4ed8;
-      }
-
-      #back-link {
-        text-align: center;
-        text-decoration: none;
-        color: #2563eb;
-        font-size: 0.9rem;
-      }
-
-      #back-link:hover {
-        text-decoration: underline;
-      }
-    </style>
+    <title>Administrator sign-in | SCHOOlar</title>
+        <meta name="description" content="Sign in to the SCHOOlar administrator portal to manage scholarship listings, update requirements, and review student eligibility activity in one place." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/admin/sign-in" />
+    <meta property="og:title" content="Administrator sign-in | SCHOOlar" />
+    <meta property="og:description" content="Sign in to the SCHOOlar administrator portal to manage scholarship listings, update requirements, and review student eligibility activity in one place." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/admin/sign-in" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Administrator sign-in | SCHOOlar" />
+    <meta name="twitter:description" content="Sign in to the SCHOOlar administrator portal to manage scholarship listings, update requirements, and review student eligibility activity in one place." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/SCHOOlar/css/auth.css?v=schoolar-nav-4" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
-    <form id="admin-login-form">
-      <div class="logo-container">
-        <img src="/SCHOOlar/images/schoolar.png" alt="" />
+  <body class="auth-page">
+    <main class="auth-shell">
+      <aside class="auth-rail">
+        <a class="auth-brand" href="/">
+          <img src="/SCHOOlar/images/logo.png" alt="" width="40" height="40" />
+          <span>SCHOOlar</span>
+        </a>
+        <p>Manage scholarship listings and review student eligibility activity.</p>
+      </aside>
+      <div class="auth-panel">
+        <h1>Administrator sign-in</h1>
+        <p class="auth-description">Sign in with your administrator account.</p>
+        <form class="auth-form" id="admin-login-form" method="post">
+          <div class="auth-field">
+            <label for="admin-email">Email address</label>
+            <input type="email" id="admin-email" name="email" autocomplete="username" required />
+          </div>
+          <div class="auth-field">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" name="password" autocomplete="current-password" required />
+          </div>
+          <p class="error-msg" id="error-msg" role="alert"></p>
+          <button class="auth-primary" type="submit" id="login-btn">Sign in</button>
+        </form>
+        <footer class="auth-footer">
+          <a href="/login">Student sign-in</a>
+          <a href="/">Back to home</a>
+        </footer>
       </div>
-      <span class="badge">ADMIN PORTAL</span>
-      <div class="input-fields">
-        <input type="email" id="admin-email" placeholder="Admin email" />
-        <input type="password" id="admin-password" placeholder="Password" />
-        <p class="error-msg" id="error-msg">Invalid username or password.</p>
-        <button type="submit" id="login-btn">Login</button>
-        <a href="/SCHOOlar/index.html" id="back-link" class="logout-link"
-          >Back to home</a
-        >
-      </div>
-    </form>
-    <script src="/SCHOOlar/javascript/admin-login.js" defer></script>
+    </main>
+    <script src="/SCHOOlar/javascript/admin-login.js?v=schoolar-pwa-1" defer></script>
   </body>
 </html>

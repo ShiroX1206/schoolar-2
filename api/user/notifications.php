@@ -3,7 +3,7 @@ require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
 require_once __DIR__ . "/../config/auth.php";
 
-requireUser();
+requireUser($conn);
 $userId = (int)$_SESSION["user_id"];
 $method = $_SERVER["REQUEST_METHOD"];
 

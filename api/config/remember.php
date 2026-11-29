@@ -20,7 +20,8 @@ define("REMEMBER_DAYS", 30);
 // Sends the remember cookie to the browser.
 function setRememberCookie($value, $expiresAt)
 {
-    $isHttps = !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off";
+    $isHttps = getenv("SCHOOLAR_SECURE_COOKIES") === "true"
+        || (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off");
 
     setcookie(REMEMBER_COOKIE_NAME, $value, array(
         "expires" => $expiresAt,
@@ -168,7 +169,7 @@ function restoreRememberedLogin($conn)
     }
 
     try {
-        $stmt = $conn->prepare("SELECT t.id, t.user_id, t.token_hash, u.role FROM remember_tokens t JOIN users u ON u.id = t.user_id WHERE t.selector = ? AND t.expires_at > NOW() LIMIT 1");
+        $stmt = $conn->prepare("SELECT id, user_id, token_hash FROM remember_tokens WHERE selector = ? AND expires_at > NOW() LIMIT 1");
 
         if ($stmt === false) {
             return false;
@@ -196,18 +197,13 @@ function restoreRememberedLogin($conn)
             return false;
         }
 
-        // Only student accounts can be remembered.
-        if ($saved["role"] !== "user") {
-            return false;
-        }
-
         // Valid. Start a fresh session id and log the student in.
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_regenerate_id(true);
         }
 
         $_SESSION["user_id"] = (int)$saved["user_id"];
-        $_SESSION["role"] = $saved["role"];
+        $_SESSION["role"] = "user";
         return true;
     } catch (Exception $error) {
         return false;

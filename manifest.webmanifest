@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "SCHOOlar",
+  "short_name": "SCHOOlar",
+  "description": "Find scholarships, check eligibility, and manage your student profile.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#15366c",
+  "background_color": "#eff5fb",
+  "icons": [
+    { "src": "/SCHOOlar/images/schoolar-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/SCHOOlar/images/schoolar-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/SCHOOlar/images/schoolar-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

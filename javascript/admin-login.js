@@ -2,16 +2,17 @@
 
 const adminLoginForm = document.getElementById("admin-login-form");
 const adminErrorMessage = document.getElementById("error-msg");
+const adminLoginButton = document.getElementById("login-btn");
 
 adminLoginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (adminLoginButton.disabled) return;
 
     const email = document.getElementById("admin-email").value.trim();
     const password = document.getElementById("admin-password").value;
 
     adminErrorMessage.textContent = "";
     adminErrorMessage.classList.remove("show");
-    adminErrorMessage.style.color = "#dc2626";
 
     if (email === "") {
         adminErrorMessage.textContent = "Please enter the admin email address.";
@@ -31,6 +32,9 @@ adminLoginForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    adminLoginButton.disabled = true;
+    adminLoginButton.setAttribute("aria-busy", "true");
+    adminLoginButton.textContent = "Signing in…";
     try {
         const response = await fetch("/SCHOOlar/api/auth/login.php", {
             method: "POST",
@@ -50,9 +54,12 @@ adminLoginForm.addEventListener("submit", async function (event) {
             throw new Error(data.error || "Login failed.");
         }
 
-        window.location.href = "/SCHOOlar/Admin/admin-dashboard.html";
+        window.location.href = "/admin";
     } catch (error) {
         adminErrorMessage.textContent = error.message;
         adminErrorMessage.classList.add("show");
+        adminLoginButton.disabled = false;
+        adminLoginButton.removeAttribute("aria-busy");
+        adminLoginButton.textContent = "Sign in";
     }
 });

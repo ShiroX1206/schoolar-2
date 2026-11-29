@@ -20,7 +20,7 @@ NULL,
 'Any Barangay',
 'sei@dost.gov.ph',
 '(02) 8837-2071',
-(SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1)
+(SELECT id FROM admins ORDER BY id LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM scholarships WHERE name = 'DOST-SEI Scholarship');
 
 INSERT INTO eligibility_criteria
@@ -48,7 +48,7 @@ NULL,
 'Any Barangay',
 'info@ched.gov.ph',
 '(02) 8988-0001',
-(SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1)
+(SELECT id FROM admins ORDER BY id LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM scholarships WHERE name = 'CHED Merit Scholarship Program');
 
 INSERT INTO eligibility_criteria
@@ -74,7 +74,7 @@ NULL,
 'Any Barangay',
 'scholarship@example.com',
 'Contact the scholarship office',
-(SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1)
+(SELECT id FROM admins ORDER BY id LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM scholarships WHERE name = 'ISEASP Scholarship');
 
 INSERT INTO eligibility_criteria
@@ -100,7 +100,7 @@ NULL,
 'Any Barangay',
 'scholarship@example.gov.ph',
 'Contact the scholarship office',
-(SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1)
+(SELECT id FROM admins ORDER BY id LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM scholarships WHERE name = 'Presidential Scholarship');
 
 INSERT INTO eligibility_criteria

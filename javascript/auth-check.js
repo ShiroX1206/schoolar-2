@@ -5,11 +5,12 @@ async function checkPageAccess() {
     const path = window.location.pathname;
     let requiredRole = "";
 
-    if (path.indexOf("/Admin/") !== -1) {
+    if (path.indexOf("/Admin/") !== -1 || /^\/admin(?:\/scholarships)?\/?$/.test(path)) {
         requiredRole = "admin";
     }
 
-    if (path.indexOf("/User/") !== -1) {
+    if (path.indexOf("/User/") !== -1 ||
+        /^\/(?:dashboard|profile|search|nearby|saved|notifications|settings|(?:eligibility|scholarships)(?:\/\d+)?)\/?$/.test(path)) {
         requiredRole = "user";
     }
 
@@ -22,10 +23,11 @@ async function checkPageAccess() {
         const data = await response.json();
 
         if (!response.ok || data.role !== requiredRole) {
+            window.schoolarNavigation?.start();
             if (requiredRole === "admin") {
-                window.location.href = "/SCHOOlar/Admin/admin-login.html";
+                window.location.href = "/admin/sign-in";
             } else {
-                window.location.href = "/SCHOOlar/login.html";
+                window.location.href = "/login";
             }
             return;
         }
@@ -33,6 +35,7 @@ async function checkPageAccess() {
         document.querySelectorAll(".logout-link").forEach(function (link) {
             link.addEventListener("click", async function (event) {
                 event.preventDefault();
+                window.schoolarNavigation?.start();
 
                 try {
                     await fetch("/SCHOOlar/api/auth/logout.php", {
@@ -42,14 +45,15 @@ async function checkPageAccess() {
                     console.log("Logout request failed.");
                 }
 
-                window.location.href = "/SCHOOlar/index.html";
+                window.location.href = "/";
             });
         });
     } catch (error) {
+        window.schoolarNavigation?.start();
         if (requiredRole === "admin") {
-            window.location.href = "/SCHOOlar/Admin/admin-login.html";
+            window.location.href = "/admin/sign-in";
         } else {
-            window.location.href = "/SCHOOlar/login.html";
+            window.location.href = "/login";
         }
     }
 }

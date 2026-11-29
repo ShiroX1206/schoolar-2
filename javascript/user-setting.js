@@ -2,6 +2,7 @@
 
 const helpLink = document.getElementById("help-support-link");
 const settingsUserName = document.getElementById("user-name");
+const settingsPhoto = document.getElementById("settings-photo");
 
 async function loadSettingsProfile() {
     if (settingsUserName === null) {
@@ -11,6 +12,14 @@ async function loadSettingsProfile() {
     try {
         const profile = await apiRequest("/user/profile.php");
         settingsUserName.textContent = profile.name;
+        if (profile.has_photo && settingsPhoto) {
+            settingsPhoto.classList.remove("avatar-placeholder");
+            settingsPhoto.addEventListener("error", () => {
+                settingsPhoto.classList.add("avatar-placeholder");
+                settingsPhoto.src = "/SCHOOlar/icons/icons8-profile-30.png";
+            }, { once: true });
+            settingsPhoto.src = API_BASE + "/user/profile-photo.php?v=" + Date.now();
+        }
     } catch (error) {
         settingsUserName.textContent = "Student";
         console.log("Could not load the profile name.");

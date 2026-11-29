@@ -3,184 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login</title>
-    <link
-      rel="shortcut icon"
-      href="/SCHOOlar/images/logo.ico"
-      type="image/x-icon"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
-    />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(180deg, #ffffff 0%, #a8dcf0 100%);
-        font-family: "Inter", "Segoe UI", Arial, sans-serif;
-        padding: 20px;
-      }
-
-      form {
-        width: min(400px, 100%);
-        background: white;
-        padding: 40px 30px;
-        border-radius: 15px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      }
-
-      .logo-container {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      .logo-container img {
-        width: 150px;
-        max-width: 250px;
-        border-radius: 50%;
-        height: auto;
-      }
-
-      .input-fields {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .input-fields input[type="email"],
-      .input-fields input[type="password"] {
-        width: 100%;
-        padding: 12px 15px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        font-size: 1rem;
-        outline: none;
-        transition: 0.3s;
-      }
-
-      .input-fields input[type="text"]:focus,
-      .input-fields input[type="password"]:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
-      }
-
-      .remember {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 0.9rem;
-      }
-
-      .remember label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .remember a {
-        color: #2563eb;
-        text-decoration: none;
-      }
-
-      .remember a:hover {
-        text-decoration: underline;
-      }
-
-      .error-msg {
-        display: none;
-        color: #dc2626;
-        font-size: 0.85rem;
-      }
-
-      .error-msg.show {
-        display: block;
-      }
-
-      #login-btn {
-        display: block;
-        width: 100%;
-        text-align: center;
-        background: #2563eb;
-        color: white;
-        border: none;
-        text-decoration: none;
-        padding: 12px;
-        border-radius: 8px;
-        font-weight: bold;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      #login-btn:hover {
-        background: #1d4ed8;
-      }
-
-      #login-btn:disabled {
-        background: #93b4f2;
-        cursor: not-allowed;
-      }
-
-      #register-link {
-        text-align: center;
-        text-decoration: none;
-        color: #2563eb;
-        font-size: 0.9rem;
-      }
-
-      #register-link:hover {
-        text-decoration: underline;
-      }
-
-      #back-link {
-        text-align: center;
-        text-decoration: none;
-        color: #2563eb;
-        font-size: 0.9rem;
-      }
-
-      #back-link:hover {
-        text-decoration: underline;
-      }
-    </style>
+    <title>Student sign-in | SCHOOlar</title>
+        <meta name="description" content="Sign in to SCHOOlar to find scholarship opportunities, manage your student profile, and compare your saved details with scholarship eligibility requirements." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://schoolarv2.fvcloud.online/login" />
+    <meta property="og:title" content="Student sign-in | SCHOOlar" />
+    <meta property="og:description" content="Sign in to SCHOOlar to find scholarship opportunities, manage your student profile, and compare your saved details with scholarship eligibility requirements." />
+    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta property="og:url" content="https://schoolarv2.fvcloud.online/login" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SCHOOlar" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Student sign-in | SCHOOlar" />
+    <meta name="twitter:description" content="Sign in to SCHOOlar to find scholarship opportunities, manage your student profile, and compare your saved details with scholarship eligibility requirements." />
+    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="/SCHOOlar/css/auth.css?v=schoolar-nav-4" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#15366c" />
+    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
-  <body>
-    <form id="login-form">
-      <div class="logo-container">
-        <img src="/SCHOOlar/images/schoolar.png" alt="" />
-      </div>
-      <div class="input-fields">
-        <input type="email" id="email" placeholder="Email address" />
-        <input type="password" id="password" placeholder="Password" />
-        <div class="remember">
-          <label>
-            <input type="checkbox" id="remember" />
-            Remember me
-          </label>
-          <a href="forgot-password.html" id="forgot-password"
-            >Forgot password?</a
-          >
-        </div>
-        <p class="error-msg" id="error-msg"></p>
-        <button type="submit" id="login-btn">Login</button>
-        <a href="/SCHOOlar/register.html" id="register-link"
-          >Dont have an account? Register now</a
-        >
-        <hr />
-        <a href="/SCHOOlar/index.html" id="back-link" class="logout-link"
-          >Back to home</a
-        >
-      </div>
-    </form>
-    <script src="/SCHOOlar/javascript/login.js" defer></script>
+  <body class="auth-page auth-login">
+    <main class="auth-shell">
+      <section class="auth-panel">
+        <a class="auth-brand" href="/">
+          <img src="/SCHOOlar/images/logo.png" alt="" width="40" height="40" />
+          <span>SCHOOlar</span>
+        </a>
+        <h1>Student sign-in</h1>
+        <p class="auth-description">Sign in to browse scholarships and manage your student profile.</p>
+        <form class="auth-form" id="login-form" method="post">
+          <div class="auth-field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="username" required />
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required />
+          </div>
+          <div class="auth-inline">
+            <label><input type="checkbox" id="remember" /> Remember me</label>
+            <a href="/forgot-password">Forgot password?</a>
+          </div>
+          <p class="error-msg" id="error-msg" role="alert"></p>
+          <button class="auth-primary" type="submit" id="login-btn">Sign in</button>
+        </form>
+        <footer class="auth-footer">
+          <p>New to SCHOOlar? <a href="/register">Create an account</a></p>
+        </footer>
+      </section>
+      <aside class="auth-login-side" aria-label="What you can do with SCHOOlar">
+        <h2>Make your next step clearer</h2>
+        <p class="auth-login-side-intro">Find opportunities and understand how your profile fits.</p>
+        <article class="auth-feature-card">
+          <span class="auth-feature-index" aria-hidden="true">01</span>
+          <div>
+            <h3>Explore scholarships</h3>
+            <p>Browse opportunities and keep useful options in one place.</p>
+          </div>
+        </article>
+        <article class="auth-feature-card">
+          <span class="auth-feature-index" aria-hidden="true">02</span>
+          <div>
+            <h3>Check your eligibility</h3>
+            <p>Compare your saved profile with each scholarship’s requirements.</p>
+          </div>
+        </article>
+      </aside>
+    </main>
+    <script src="/SCHOOlar/javascript/login.js?v=schoolar-pwa-1" defer></script>
   </body>
 </html>

@@ -10,6 +10,13 @@ const schoolDropdown = document.getElementById("school");
 const courseDropdown = document.getElementById("course");
 const birthDateInput = document.getElementById("birth-date");
 const ageInput = document.getElementById("age");
+const photo = document.getElementById("profile-photo");
+const photoInput = document.getElementById("photo-input");
+const choosePhotoButton = document.getElementById("choose-photo");
+const removePhotoButton = document.getElementById("remove-photo");
+const photoStatus = document.getElementById("photo-status");
+const photoPath = "/user/profile-photo.php";
+const photoPlaceholder = "/SCHOOlar/icons/icons8-profile-30.png";
 let currentProfile = null;
 let isEditing = false;
 
@@ -53,7 +60,7 @@ function syncDependentDropdowns() {
 function setProfileFieldsDisabled(disabled) {
     isEditing = !disabled;
 
-    const fields = profileForm.querySelectorAll("input, select");
+    const fields = profileForm.querySelectorAll(".user-info input, .user-info select");
 
     for (let i = 0; i < fields.length; i++) {
         fields[i].disabled = disabled;
@@ -69,6 +76,83 @@ function setProfileFieldsDisabled(disabled) {
     editButton.disabled = !disabled;
     saveButton.disabled = disabled;
 }
+
+function showProfilePhoto(hasPhoto) {
+    photo.classList.toggle("profile-photo-placeholder", !hasPhoto);
+    photo.alt = hasPhoto ? "Your profile photo" : "";
+    photo.src = hasPhoto ? API_BASE + photoPath + "?v=" + Date.now() : photoPlaceholder;
+    choosePhotoButton.textContent = hasPhoto ? "Change photo" : "Add photo";
+    removePhotoButton.hidden = !hasPhoto;
+}
+
+async function prepareProfilePhoto(file) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+        throw new Error("Choose a JPG, PNG or WebP image up to 8 MB.");
+    }
+
+    let bitmap;
+    try {
+        bitmap = await createImageBitmap(file);
+    } catch {
+        throw new Error("This photo could not be opened. Choose another image.");
+    }
+
+    try {
+        const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext("2d", { alpha: false });
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const image = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.86));
+        if (!image) throw new Error("Could not prepare this photo.");
+        return image;
+    } finally {
+        bitmap.close();
+    }
+}
+
+async function changeProfilePhoto(file) {
+    const adding = Boolean(file);
+    choosePhotoButton.disabled = true;
+    removePhotoButton.disabled = true;
+    photoStatus.textContent = adding ? "Saving photo…" : "Removing photo…";
+    try {
+        const options = adding ? {
+            method: "PUT",
+            headers: { "Content-Type": "image/jpeg" },
+            body: await prepareProfilePhoto(file)
+        } : { method: "DELETE" };
+        await apiRequest(photoPath, options);
+        showProfilePhoto(adding);
+        if (!adding) {
+            choosePhotoButton.disabled = false;
+            choosePhotoButton.focus();
+        }
+        photoStatus.textContent = adding ? "Profile photo saved." : "Profile photo removed.";
+    } catch (error) {
+        photoStatus.textContent = error.message || "Could not update your photo. Try again.";
+    } finally {
+        choosePhotoButton.disabled = false;
+        removePhotoButton.disabled = false;
+    }
+}
+
+photo.addEventListener("error", () => {
+    if (photo.classList.contains("profile-photo-placeholder")) return;
+    photo.classList.add("profile-photo-placeholder");
+    photo.alt = "";
+    photo.src = photoPlaceholder;
+});
+choosePhotoButton.addEventListener("click", () => photoInput.click());
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    photoInput.value = "";
+    if (file) changeProfilePhoto(file);
+});
+removePhotoButton.addEventListener("click", () => changeProfilePhoto(null));
 
 async function loadSchools() {
     schoolDropdown.innerHTML = '<option value="">Select School</option>';
@@ -248,6 +332,8 @@ async function startProfilePage() {
         await Promise.all([loadSchools(), loadMunicipalities()]);
 
         const profile = await apiRequest("/user/profile.php");
+        showProfilePhoto(profile.has_photo);
+        choosePhotoButton.disabled = false;
         await displayProfile(profile);
         setProfileFieldsDisabled(true);
     } catch (error) {
