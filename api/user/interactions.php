@@ -32,6 +32,16 @@ if ($action === "saved" && $method === "POST") {
         sendResponse(array("error" => "Invalid scholarship."), 400);
     }
 
+    $stmt = $conn->prepare("SELECT id FROM scholarships WHERE id = ? LIMIT 1");
+    $stmt->bind_param("i", $scholarshipId);
+    $stmt->execute();
+    $scholarshipExists = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$scholarshipExists) {
+        sendResponse(array("error" => "Scholarship not found."), 404);
+    }
+
     $stmt = $conn->prepare("INSERT IGNORE INTO saved_scholarships (user_id, scholarship_id) VALUES (?, ?)");
     $stmt->bind_param("ii", $userId, $scholarshipId);
     $stmt->execute();
@@ -82,12 +92,24 @@ if ($action === "view" && $method === "POST") {
     $data = json_decode(file_get_contents("php://input"), true);
     $scholarshipId = isset($data["scholarship_id"]) ? (int)$data["scholarship_id"] : 0;
 
-    if ($scholarshipId > 0) {
-        $stmt = $conn->prepare("INSERT INTO viewed_scholarships (user_id, scholarship_id) VALUES (?, ?)");
-        $stmt->bind_param("ii", $userId, $scholarshipId);
-        $stmt->execute();
-        $stmt->close();
+    if ($scholarshipId <= 0) {
+        sendResponse(array("error" => "Invalid scholarship."), 400);
     }
+
+    $stmt = $conn->prepare("SELECT id FROM scholarships WHERE id = ? LIMIT 1");
+    $stmt->bind_param("i", $scholarshipId);
+    $stmt->execute();
+    $scholarshipExists = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$scholarshipExists) {
+        sendResponse(array("error" => "Scholarship not found."), 404);
+    }
+
+    $stmt = $conn->prepare("INSERT INTO viewed_scholarships (user_id, scholarship_id) VALUES (?, ?)");
+    $stmt->bind_param("ii", $userId, $scholarshipId);
+    $stmt->execute();
+    $stmt->close();
 
     sendResponse(array("success" => true));
 }

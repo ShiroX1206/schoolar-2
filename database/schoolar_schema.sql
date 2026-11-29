@@ -8,6 +8,9 @@ CREATE DATABASE IF NOT EXISTS schoolar_db
 
 USE schoolar_db;
 
+DROP TABLE IF EXISTS password_reset_attempts;
+DROP TABLE IF EXISTS password_resets;
+DROP TABLE IF EXISTS remember_tokens;
 DROP TABLE IF EXISTS notifications;
 DROP TABLE IF EXISTS viewed_scholarships;
 DROP TABLE IF EXISTS saved_scholarships;
@@ -146,6 +149,45 @@ CREATE TABLE notifications (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------
+-- Login features: "Remember me" and "Forgot password".
+-- Only HASHES of secret tokens are stored, never the tokens or passwords.
+-- ---------------------------------------------------------------
+
+-- One row per browser that ticked "Remember me".
+CREATE TABLE remember_tokens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  selector VARCHAR(32) NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_selector (selector),
+  INDEX idx_remember_user (user_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- A short-lived, single-use pass given after identity is verified.
+CREATE TABLE password_resets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_reset_hash (token_hash),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Failed identity checks, used to stop people from guessing birth dates.
+CREATE TABLE password_reset_attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(150) NOT NULL,
+  ip_address VARCHAR(45) NOT NULL,
+  attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_attempt_email (email, attempted_at),
+  INDEX idx_attempt_ip (ip_address, attempted_at)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------
 -- Seed reference data: schools and courses actually offered in the
 -- app's school and course dropdowns will use these database tables.
 -- ---------------------------------------------------------------
@@ -231,14 +273,16 @@ VALUES (
 
 
 -- Demo regular user account.
--- Email: student@schoolar.local | Password: User123!
-INSERT INTO users (full_name, email, password_hash, role)
+-- Email: student@schoolar.local | Password: User123! | Birth date: 2003-01-15
+-- (The birth date is what "Forgot password" asks for to verify identity.)
+INSERT INTO users (full_name, email, password_hash, role, birth_date)
 VALUES (
   'SCHOOLar Student',
   'student@schoolar.local',
   '$2y$12$wBDcldmaGLXoMHEg18LIFuqSty3dYAly6UCmsackmwyC5mYHJ7b2a',
-  'user'
+  'user',
+  '2003-01-15'
 );
 
-```
+
 

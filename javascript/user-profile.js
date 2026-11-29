@@ -8,13 +8,62 @@ const municipalityDropdown = document.getElementById("municipality");
 const barangayDropdown = document.getElementById("barangay");
 const schoolDropdown = document.getElementById("school");
 const courseDropdown = document.getElementById("course");
+const birthDateInput = document.getElementById("birth-date");
+const ageInput = document.getElementById("age");
 let currentProfile = null;
+let isEditing = false;
+
+function calculateAge(birthDateValue) {
+    if (!birthDateValue) {
+        return "";
+    }
+
+    const birthDate = new Date(birthDateValue + "T00:00:00");
+
+    if (isNaN(birthDate.getTime())) {
+        return "";
+    }
+
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    return age >= 0 ? age : "";
+}
+
+function updateAgeFromBirthDate() {
+    ageInput.value = calculateAge(birthDateInput.value);
+}
+
+function syncDependentDropdowns() {
+    if (!isEditing) {
+        courseDropdown.disabled = true;
+        barangayDropdown.disabled = true;
+        return;
+    }
+
+    courseDropdown.disabled = schoolDropdown.value === "";
+    barangayDropdown.disabled = municipalityDropdown.value === "";
+}
 
 function setProfileFieldsDisabled(disabled) {
+    isEditing = !disabled;
+
     const fields = profileForm.querySelectorAll("input, select");
 
     for (let i = 0; i < fields.length; i++) {
         fields[i].disabled = disabled;
+    }
+
+    // Age is always calculated from the birth date, never typed by hand.
+    ageInput.disabled = true;
+
+    if (!disabled) {
+        syncDependentDropdowns();
     }
 
     editButton.disabled = !disabled;
@@ -56,14 +105,17 @@ async function loadCourses(schoolId, selectedCourse) {
             courseDropdown.appendChild(option);
         }
 
-        courseDropdown.disabled = false;
         courseDropdown.value = selectedCourse || "";
     } catch (error) {
         console.log("Could not load courses from the database.");
     }
+
+    syncDependentDropdowns();
 }
 
 async function loadMunicipalities() {
+    municipalityDropdown.innerHTML = '<option value="">Select Municipality / City</option>';
+
     try {
         const response = await fetch("https://psgc.cloud/api/cities-municipalities");
         const cityList = await response.json();
@@ -107,38 +159,46 @@ async function loadBarangays(cityCode, selectedBarangay) {
             barangayDropdown.appendChild(option);
         }
 
-        barangayDropdown.disabled = false;
         barangayDropdown.value = selectedBarangay || "";
     } catch (error) {
         console.log("Could not load barangays.");
     }
+
+    syncDependentDropdowns();
 }
 
-function displayProfile(profile) {
+async function displayProfile(profile) {
     currentProfile = profile;
 
     document.getElementById("profile-name").textContent = profile.name;
     document.getElementById("name").value = profile.name || "";
-    document.getElementById("age").value = profile.age === null ? "" : profile.age;
+    birthDateInput.value = profile.birth_date || "";
+    ageInput.value = profile.age === null ? "" : profile.age;
     document.getElementById("year").value = profile.year || "";
     document.getElementById("gpa").value = profile.gwa || "";
     document.getElementById("income").value = profile.income || "";
 
     municipalityDropdown.value = profile.municipality || "";
-    loadCourses(profile.school || "", profile.course || "");
-    loadBarangays(profile.municipality || "", profile.barangay || "");
+    schoolDropdown.value = profile.school || "";
+
+    await loadCourses(profile.school || "", profile.course || "");
+    await loadBarangays(profile.municipality || "", profile.barangay || "");
 }
 
 editButton.addEventListener("click", function () {
     setProfileFieldsDisabled(false);
 });
 
-schoolDropdown.addEventListener("change", function () {
-    loadCourses(schoolDropdown.value, "");
+birthDateInput.addEventListener("change", function () {
+    updateAgeFromBirthDate();
 });
 
-municipalityDropdown.addEventListener("change", function () {
-    loadBarangays(municipalityDropdown.value, "");
+schoolDropdown.addEventListener("change", async function () {
+    await loadCourses(schoolDropdown.value, "");
+});
+
+municipalityDropdown.addEventListener("change", async function () {
+    await loadBarangays(municipalityDropdown.value, "");
 });
 
 profileForm.addEventListener("submit", async function (event) {
@@ -146,7 +206,7 @@ profileForm.addEventListener("submit", async function (event) {
 
     const profile = {
         name: document.getElementById("name").value.trim(),
-        age: document.getElementById("age").value,
+        birth_date: birthDateInput.value,
         municipality_code: municipalityDropdown.value,
         barangay_code: barangayDropdown.value,
         school_id: schoolDropdown.value,
@@ -161,6 +221,11 @@ profileForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    if (profile.birth_date === "") {
+        alert("Please enter your birth date.");
+        return;
+    }
+
     try {
         const data = await apiRequest("/user/profile.php", {
             method: "PUT",
@@ -170,7 +235,7 @@ profileForm.addEventListener("submit", async function (event) {
             body: JSON.stringify(profile)
         });
 
-        displayProfile(data.profile);
+        await displayProfile(data.profile);
         setProfileFieldsDisabled(true);
         alert("Profile saved successfully.");
     } catch (error) {
@@ -180,11 +245,10 @@ profileForm.addEventListener("submit", async function (event) {
 
 async function startProfilePage() {
     try {
-        loadSchools();
-        await loadMunicipalities();
+        await Promise.all([loadSchools(), loadMunicipalities()]);
 
         const profile = await apiRequest("/user/profile.php");
-        displayProfile(profile);
+        await displayProfile(profile);
         setProfileFieldsDisabled(true);
     } catch (error) {
         console.log("Could not load profile:", error.message);

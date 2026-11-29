@@ -1,7 +1,12 @@
 <?php
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
+require_once __DIR__ . "/../config/remember.php";
 session_start();
+
+// If the session expired but this browser has a valid "remember me"
+// cookie, this logs the student back in before we answer the request.
+restoreRememberedLogin($conn);
 
 if (!isset($_SESSION["user_id"])) {
     sendResponse(array("authenticated" => false), 401);

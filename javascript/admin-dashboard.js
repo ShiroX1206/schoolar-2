@@ -88,22 +88,6 @@ function displayRecent(scholarships) {
     }
 }
 
-document.querySelectorAll(".logout-link").forEach(function (link) {
-    link.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        try {
-            await fetch("/SCHOOlar/api/auth/logout.php", {
-                method: "POST"
-            });
-        } catch (error) {
-            console.log("Logout request failed.");
-        }
-
-        window.location.href = "/SCHOOlar/index.html";
-    });
-});
-
 async function startDashboard() {
     await loadAdminName();
     loadDashboard();

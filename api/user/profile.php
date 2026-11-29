@@ -70,6 +70,7 @@ if ($method === "PUT") {
     $year = trim(isset($data["year_level"]) ? $data["year_level"] : "");
     $gwa = isset($data["gwa"]) ? $data["gwa"] : "";
     $income = isset($data["annual_family_income"]) ? $data["annual_family_income"] : "";
+    $birthDate = null;
 
     if ($name === "") {
         sendResponse(array("error" => "Full name is required."), 400);
@@ -105,19 +106,25 @@ if ($method === "PUT") {
         }
     }
 
-    $birthDate = null;
+    // Only change the birth date when the profile form actually sends one.
+    // The birth date is used by "Forgot password", so it must stay exact.
+    if (isset($data["birth_date"]) && trim($data["birth_date"]) !== "") {
+        $birthDate = trim($data["birth_date"]);
+        $parsedBirthDate = DateTime::createFromFormat("Y-m-d", $birthDate);
 
-    // The current profile page stores Age instead of Birth Date.
-    // We keep the database's birth_date field by calculating an approximate date.
-    if (isset($data["age"]) && $data["age"] !== "" && is_numeric($data["age"])) {
-        $age = (int)$data["age"];
-        $birthDate = date("Y-m-d", strtotime("-" . $age . " years"));
+        if (!$parsedBirthDate || $parsedBirthDate->format("Y-m-d") !== $birthDate) {
+            sendResponse(array("error" => "Please enter a valid birth date."), 400);
+        }
+
+        if ($parsedBirthDate > new DateTime()) {
+            sendResponse(array("error" => "Birth date cannot be in the future."), 400);
+        }
     }
 
     $gwaValue = $gwa === "" ? null : (float)$gwa;
     $incomeValue = $income === "" ? null : (float)$income;
 
-    $stmt = $conn->prepare("UPDATE users SET full_name = ?, birth_date = ?, municipality_code = ?, barangay_code = ?, school_id = ?, course_id = ?, year_level = ?, gwa = ?, annual_family_income = ? WHERE id = ?");
+    $stmt = $conn->prepare("UPDATE users SET full_name = ?, birth_date = COALESCE(?, birth_date), municipality_code = ?, barangay_code = ?, school_id = ?, course_id = ?, year_level = ?, gwa = ?, annual_family_income = ? WHERE id = ?");
     $stmt->bind_param("sssssssddi", $name, $birthDate, $municipality, $barangay, $school, $course, $year, $gwaValue, $incomeValue, $userId);
 
     if (!$stmt->execute()) {

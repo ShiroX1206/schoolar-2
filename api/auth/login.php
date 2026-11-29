@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
+require_once __DIR__ . "/../config/remember.php";
 session_start();
 
 $data = json_decode(file_get_contents("php://input"), true);
@@ -39,6 +40,14 @@ if ($requiredRole !== "" && $user["role"] !== $requiredRole) {
 session_regenerate_id(true);
 $_SESSION["user_id"] = (int)$user["id"];
 $_SESSION["role"] = $user["role"];
+
+// A fresh login always replaces any remembered login from this browser.
+// Only student accounts can be remembered; admin logins never are.
+forgetThisBrowser($conn);
+
+if ($user["role"] === "user" && !empty($data["remember"])) {
+    createRememberToken($conn, (int)$user["id"]);
+}
 
 sendResponse(array(
     "success" => true,

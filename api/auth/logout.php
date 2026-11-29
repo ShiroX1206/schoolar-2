@@ -1,6 +1,12 @@
 <?php
+require_once __DIR__ . "/../config/database.php";
 require_once __DIR__ . "/../config/response.php";
+require_once __DIR__ . "/../config/remember.php";
 session_start();
+
+// Logging out must also forget the saved login in this browser,
+// otherwise the next page load would silently log the student back in.
+forgetThisBrowser($conn);
 
 $_SESSION = array();
 

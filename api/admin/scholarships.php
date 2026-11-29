@@ -138,6 +138,25 @@ if ($method === "POST" || $method === "PUT") {
     $contactEmail = !empty($data["contact_email"]) ? $data["contact_email"] : null;
     $contactPhone = !empty($data["contact_phone"]) ? $data["contact_phone"] : null;
     $criteria = isset($data["criteria"]) && is_array($data["criteria"]) ? $data["criteria"] : array();
+    $id = 0;
+
+    if ($method === "PUT") {
+        $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
+
+        if ($id <= 0) {
+            sendResponse(array("error" => "Missing scholarship id."), 400);
+        }
+
+        $stmt = $conn->prepare("SELECT id FROM scholarships WHERE id = ? LIMIT 1");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $existingScholarship = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if (!$existingScholarship) {
+            sendResponse(array("error" => "Scholarship not found."), 404);
+        }
+    }
 
     $conn->begin_transaction();
 
@@ -151,12 +170,6 @@ if ($method === "POST" || $method === "PUT") {
             $id = $stmt->insert_id;
             $stmt->close();
         } else {
-            $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
-
-            if ($id <= 0) {
-                throw new Exception("Missing scholarship id.");
-            }
-
             $stmt = $conn->prepare("UPDATE scholarships SET name = ?, provider_name = ?, benefits = ?, requirements = ?, deadline = ?, status = ?, municipality_code = ?, barangay_code = ?, municipality_name = ?, barangay_name = ?, contact_email = ?, contact_phone = ? WHERE id = ?");
             $stmt->bind_param("ssssssssssssi", $name, $provider, $benefits, $requirements, $deadline, $status, $municipalityCode, $barangayCode, $municipalityName, $barangayName, $contactEmail, $contactPhone, $id);
             $stmt->execute();

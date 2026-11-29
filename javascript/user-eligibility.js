@@ -32,12 +32,53 @@ async function loadCheckerData() {
         document.getElementById("gpa").value = profile.gwa || "";
         document.getElementById("income").value = profile.income || "";
 
+        await loadSavedAddress(profile);
+
         if (currentScholarship !== null) {
             scholarshipNameElement.textContent = currentScholarship.name;
         }
     } catch (error) {
         scholarshipNameElement.textContent = "Could not load scholarship.";
     }
+}
+
+// Shows the student's saved address as readable names instead of PSGC codes.
+async function loadSavedAddress(profile) {
+    const addressInput = document.getElementById("barangay");
+
+    if (addressInput === null) {
+        return;
+    }
+
+    const parts = [];
+
+    try {
+        if (profile.barangay) {
+            const response = await fetch("https://psgc.cloud/api/barangays/" + encodeURIComponent(profile.barangay));
+
+            if (response.ok) {
+                const barangay = await response.json();
+                parts.push(barangay.name);
+            }
+        }
+    } catch (error) {
+        console.log("Could not load the barangay name.");
+    }
+
+    try {
+        if (profile.municipality) {
+            const response = await fetch("https://psgc.cloud/api/cities-municipalities/" + encodeURIComponent(profile.municipality));
+
+            if (response.ok) {
+                const municipality = await response.json();
+                parts.push(municipality.name);
+            }
+        }
+    } catch (error) {
+        console.log("Could not load the municipality name.");
+    }
+
+    addressInput.value = parts.length > 0 ? parts.join(", ") : "Saved address on file";
 }
 
 // This function checks if the student's course matches at least one
@@ -92,6 +133,7 @@ function checkEligibility() {
     const gwa = Number(document.getElementById("gpa").value);
     const income = Number(document.getElementById("income").value);
     const yearLevel = document.getElementById("yearLevel").value;
+    const courseName = document.getElementById("course").value || currentProfile.course_name;
     const criteria = currentScholarship.criteria;
     const reasons = [];
 
@@ -119,7 +161,7 @@ function checkEligibility() {
         reasons.push("Your year level is not included in the scholarship requirements.");
     }
 
-    if (!courseMatchesScope(currentProfile.course_name, criteria.course_scope)) {
+    if (!courseMatchesScope(courseName, criteria.course_scope)) {
         reasons.push("Your course is not included in the scholarship requirements.");
     }
 
@@ -150,9 +192,11 @@ if (photoButton !== null && photoInput !== null) {
         const reader = new FileReader();
 
         reader.onload = function (event) {
-            avatar.style.backgroundImage = "url('" + event.target.result + "')";
-            avatar.style.backgroundSize = "cover";
-            avatar.style.backgroundPosition = "center";
+            const avatarImage = avatar.querySelector("img");
+
+            if (avatarImage !== null) {
+                avatarImage.src = event.target.result;
+            }
         };
 
         reader.readAsDataURL(selectedFile);

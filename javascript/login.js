@@ -8,6 +8,7 @@ loginForm.addEventListener("submit", async function (event) {
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
+    const rememberCheckbox = document.getElementById("remember");
 
     errorMessage.textContent = "";
     errorMessage.classList.remove("show");
@@ -40,7 +41,8 @@ loginForm.addEventListener("submit", async function (event) {
             body: JSON.stringify({
                 email: email,
                 password: password,
-                role: "user"
+                role: "user",
+                remember: rememberCheckbox !== null && rememberCheckbox.checked
             })
         });
 
@@ -62,6 +64,6 @@ const forgotPasswordLink = document.getElementById("forgot-password");
 if (forgotPasswordLink !== null) {
     forgotPasswordLink.addEventListener("click", function (event) {
         event.preventDefault();
-        alert("Password recovery is not included in this phase.");
+        window.location.href = "/SCHOOlar/forgot-password.html";
     });
 }

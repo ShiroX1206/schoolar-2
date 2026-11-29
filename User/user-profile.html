@@ -61,8 +61,12 @@
                 <input type="text" name="name" id="name" disabled />
               </div>
               <div class="field">
-                <label for="age">Age</label>
-                <input type="number" name="age" id="age" min="0" disabled />
+                <label for="birth-date">Birth Date</label>
+                <input type="date" name="birth_date" id="birth-date" disabled required />
+              </div>
+              <div class="field">
+                <label for="age">Age (calculated)</label>
+                <input type="number" name="age" id="age" min="0" readonly disabled />
               </div>
               <div class="field">
                 <label for="municipality">Municipality / City</label>
@@ -128,9 +132,7 @@
               </div>
             </section>
 
-            <button id="save-btn" type="submit" disabled>
-              <img src="/SCHOOlar/icons/icons8-save-30.png" alt="" /> Save
-            </button>
+            <button id="save-btn" type="submit" disabled>Save</button>
           </div>
         </form>
       </div>

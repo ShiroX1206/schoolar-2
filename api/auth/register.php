@@ -33,6 +33,22 @@ if (strlen($password) < 8) {
     sendResponse(array("error" => "Password must be at least 8 characters."), 400);
 }
 
+$parsedBirthDate = DateTime::createFromFormat("Y-m-d", $birthDate);
+
+if (!$parsedBirthDate || $parsedBirthDate->format("Y-m-d") !== $birthDate) {
+    sendResponse(array("error" => "Please enter a valid birth date."), 400);
+}
+
+if ($parsedBirthDate > new DateTime()) {
+    sendResponse(array("error" => "Birth date cannot be in the future."), 400);
+}
+
+$allowedYearLevels = array("1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year");
+
+if (!in_array($yearLevel, $allowedYearLevels, true)) {
+    sendResponse(array("error" => "Please select a valid year level."), 400);
+}
+
 if (!is_numeric($gwa) || (float)$gwa < 1 || (float)$gwa > 5) {
     sendResponse(array("error" => "GWA must be between 1.00 and 5.00."), 400);
 }

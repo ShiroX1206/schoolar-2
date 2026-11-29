@@ -22,12 +22,4 @@ async function loadUserDashboard() {
     }
 }
 
-document.querySelectorAll(".logout-link").forEach(function (link) {
-    link.addEventListener("click", async function (event) {
-        event.preventDefault();
-        await fetch("/SCHOOlar/api/auth/logout.php", { method: "POST" });
-        window.location.href = "/SCHOOlar/index.html";
-    });
-});
-
 loadUserDashboard();
