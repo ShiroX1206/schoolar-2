@@ -54,7 +54,12 @@ adminLoginForm.addEventListener("submit", async function (event) {
             throw new Error(data.error || "Login failed.");
         }
 
-        window.location.href = "/admin";
+        // XAMPP serves this project from /SCHOOlar, while the deployed site
+        // rewrites /admin to this file at the domain root.
+        const isLocalSubdirectory = /^\/schoolar\//i.test(window.location.pathname);
+        window.location.href = isLocalSubdirectory
+            ? "/SCHOOlar/Admin/admin-dashboard.html"
+            : "/admin";
     } catch (error) {
         adminErrorMessage.textContent = error.message;
         adminErrorMessage.classList.add("show");

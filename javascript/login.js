@@ -56,7 +56,12 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error(data.error || "Login failed.");
         }
 
-        window.location.href = "/dashboard";
+        // XAMPP serves this project from /SCHOOlar, while the deployed site
+        // rewrites /dashboard to this file at the domain root.
+        const isLocalSubdirectory = /^\/schoolar\//i.test(window.location.pathname);
+        window.location.href = isLocalSubdirectory
+            ? "/SCHOOlar/User/user-dashboard.html"
+            : "/dashboard";
     } catch (error) {
         errorMessage.textContent = error.message;
         errorMessage.classList.add("show");
