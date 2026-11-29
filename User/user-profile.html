@@ -2,37 +2,73 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Profile</title>
-        <meta name="description" content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities." />
+    <meta
+      name="description"
+      content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities."
+    />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="canonical" href="https://schoolarv2.fvcloud.online/profile" />
     <meta property="og:title" content="Student profile | SCHOOlar" />
-    <meta property="og:description" content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities." />
-    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta
+      property="og:description"
+      content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities."
+    />
+    <meta
+      property="og:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-    <meta property="og:url" content="https://schoolarv2.fvcloud.online/profile" />
+    <meta
+      property="og:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <meta
+      property="og:url"
+      content="https://schoolarv2.fvcloud.online/profile"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SCHOOlar" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Student profile | SCHOOlar" />
-    <meta name="twitter:description" content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities." />
-    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
-    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
-    <link rel="stylesheet" href="/SCHOOlar/css/user-profile.css?v=profile-photo-1" />
+    <meta
+      name="twitter:description"
+      content="Manage the student profile information SCHOOlar uses to compare your details with scholarship eligibility requirements and help you review suitable opportunities."
+    />
+    <meta
+      name="twitter:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/user-profile.css?v=profile-photo-1"
+    />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3"
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#15366c" />
-    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <link
+      rel="apple-touch-icon"
+      href="/SCHOOlar/images/schoolar-touch-180.png"
+    />
     <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
   <body class="schoolar-app">
@@ -40,23 +76,23 @@
     <aside class="sidebar">
       <h2>SCHOOLar</h2>
       <nav>
-        <a href="/dashboard"
+        <a href="/SCHOOlar/User/user-dashboard.html"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Home</a
         >
-        <a href="/search"
+        <a href="/SCHOOlar/User/user-search.html"
           ><img src="/SCHOOlar/icons/icons8-search-30.png" alt="" /> Find
           Scholarships</a
         >
-        <a href="/nearby">
+        <a href="/SCHOOlar/User/user-nearby.html">
           <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />Nearby</a
         >
-        <a href="/saved"
+        <a href="/SCHOOlar/User/user-saved.html"
           ><img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" /> Saved</a
         >
-        <a href="/profile" class="active"
+        <a href="/SCHOOlar/User/user-profile.html" class="active"
           ><img src="/SCHOOlar/icons/icons8-profile-30.png" alt="" /> Profile</a
         >
-        <a href="/" class="logout-link"
+        <a href="/SCHOOlar/index.html" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
@@ -67,13 +103,27 @@
         <form id="profile-form">
           <div class="form-head">
             <div class="form-head-left">
-              <img id="profile-photo" class="profile-photo-placeholder" src="/SCHOOlar/icons/icons8-profile-30.png" alt="" />
+              <img
+                id="profile-photo"
+                class="profile-photo-placeholder"
+                src="/SCHOOlar/icons/icons8-profile-30.png"
+                alt=""
+              />
               <div>
                 <h3 id="profile-name">Your profile</h3>
                 <div class="photo-actions">
-                  <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-                  <button id="choose-photo" type="button" disabled>Add photo</button>
-                  <button id="remove-photo" type="button" hidden>Remove photo</button>
+                  <input
+                    id="photo-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                  />
+                  <button id="choose-photo" type="button" disabled>
+                    Add photo
+                  </button>
+                  <button id="remove-photo" type="button" hidden>
+                    Remove photo
+                  </button>
                 </div>
                 <p id="photo-status" class="photo-status" role="status"></p>
               </div>
@@ -90,11 +140,24 @@
               </div>
               <div class="field">
                 <label for="birth-date">Birth Date</label>
-                <input type="date" name="birth_date" id="birth-date" disabled required />
+                <input
+                  type="date"
+                  name="birth_date"
+                  id="birth-date"
+                  disabled
+                  required
+                />
               </div>
               <div class="field">
                 <label for="age">Age (calculated)</label>
-                <input type="number" name="age" id="age" min="0" readonly disabled />
+                <input
+                  type="number"
+                  name="age"
+                  id="age"
+                  min="0"
+                  readonly
+                  disabled
+                />
               </div>
               <div class="field">
                 <label for="municipality">Municipality / City</label>
@@ -167,23 +230,27 @@
     </main>
 
     <nav class="mobile-nav schoolar-mobile-nav" aria-label="Student navigation">
-      <a href="/dashboard" class="active" aria-current="page">
+      <a
+        href="/SCHOOlar/User/user-dashboard.html"
+        class="active"
+        aria-current="page"
+      >
         <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
         <span class="schoolar-nav-label">Home</span>
       </a>
-      <a href="/search">
+      <a href="/SCHOOlar/User/user-search.html">
         <img src="/SCHOOlar/icons/icons8-search-30.png" alt="" />
         <span class="schoolar-nav-label">Find</span>
       </a>
-      <a href="/nearby">
+      <a href="/SCHOOlar/User/user-nearby.html">
         <img src="/SCHOOlar/icons/icons8-location-30.png" alt="" />
         <span class="schoolar-nav-label">Nearby</span>
       </a>
-      <a href="/saved">
+      <a href="/SCHOOlar/User/user-saved.html">
         <img src="/SCHOOlar/icons/icons8-saved-30.png" alt="" />
         <span class="schoolar-nav-label">Saved</span>
       </a>
-      <a href="/settings">
+      <a href="/SCHOOlar/User/user-settings.html">
         <img src="/SCHOOlar/icons/icons8-setting-30.png" alt="" />
         <span class="schoolar-nav-label">Settings</span>
       </a>

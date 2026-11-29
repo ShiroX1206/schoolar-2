@@ -4,39 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eligibility Checker — SCHOOLar</title>
-        <meta name="description" content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar." />
+    <meta
+      name="description"
+      content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar."
+    />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <link rel="canonical" href="https://schoolarv2.fvcloud.online/eligibility" />
+    <link
+      rel="canonical"
+      href="https://schoolarv2.fvcloud.online/eligibility"
+    />
     <meta property="og:title" content="Eligibility checker | SCHOOlar" />
-    <meta property="og:description" content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar." />
-    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta
+      property="og:description"
+      content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar."
+    />
+    <meta
+      property="og:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-    <meta property="og:url" content="https://schoolarv2.fvcloud.online/eligibility" />
+    <meta
+      property="og:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <meta
+      property="og:url"
+      content="https://schoolarv2.fvcloud.online/eligibility"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SCHOOlar" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Eligibility checker | SCHOOlar" />
-    <meta name="twitter:description" content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar." />
-    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
-    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <meta
+      name="twitter:description"
+      content="Compare your saved student profile with the scholarship’s requirements, see which criteria are met, and review a clear eligibility breakdown in SCHOOlar."
+    />
+    <meta
+      name="twitter:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="/SCHOOlar/css/user-eligibility.css?v=eligibility-motion-1" />
-    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/user-eligibility.css?v=eligibility-motion-1"
+    />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3"
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#15366c" />
-    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <link
+      rel="apple-touch-icon"
+      href="/SCHOOlar/images/schoolar-touch-180.png"
+    />
     <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
   <body class="schoolar-app">
-    <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      class="icon-definitions"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="icon-back" viewBox="0 0 24 24">
         <path d="m12 19-7-7 7-7M5 12h14" />
       </symbol>
@@ -67,23 +107,42 @@
 
     <main class="checker">
       <header class="checker-header">
-        <a class="back-link" id="backLink" href="/dashboard">
-          <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+        <a
+          class="back-link"
+          id="backLink"
+          href="/SCHOOlar/User/user-dashboard.html"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-back"></use>
+          </svg>
           <span id="backLabel">Back to dashboard</span>
         </a>
         <h1>Eligibility Checker</h1>
-        <p>See how your saved profile compares with the scholarship requirements.</p>
+        <p>
+          See how your saved profile compares with the scholarship requirements.
+        </p>
       </header>
 
       <div class="feedback" id="loadFeedback">
-        <p id="loadMessage" role="status" aria-live="polite">Loading your profile and scholarship…</p>
-        <button class="button button-secondary" id="retryButton" type="button" hidden>Try again</button>
+        <p id="loadMessage" role="status" aria-live="polite">
+          Loading your profile and scholarship…
+        </p>
+        <button
+          class="button button-secondary"
+          id="retryButton"
+          type="button"
+          hidden
+        >
+          Try again
+        </button>
       </div>
 
       <div id="checkerContent" hidden>
         <section class="scholarship-banner" aria-labelledby="scholarshipName">
           <div class="banner-icon">
-            <svg class="icon" aria-hidden="true"><use href="#icon-scholarship"></use></svg>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-scholarship"></use>
+            </svg>
           </div>
           <div>
             <h2 id="scholarshipName"></h2>
@@ -96,31 +155,61 @@
             <div class="panel-heading profile-heading">
               <div class="title-group">
                 <span class="panel-icon">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-profile"></use>
+                  </svg>
                 </span>
                 <h2 id="profileHeading">Your saved profile</h2>
               </div>
-              <a class="text-link" href="/profile">Edit profile</a>
+              <a class="text-link" href="/SCHOOlar/User/user-profile.html"
+                >Edit profile</a
+              >
             </div>
             <dl class="profile-grid" id="profileFields"></dl>
           </section>
 
-          <section class="panel assessment-panel" aria-labelledby="assessmentHeading">
+          <section
+            class="panel assessment-panel"
+            aria-labelledby="assessmentHeading"
+          >
             <div class="panel-heading title-group">
               <span class="panel-icon">
-                <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-list"></use>
+                </svg>
               </span>
-              <h2 id="assessmentHeading" tabindex="-1">Eligibility assessment</h2>
+              <h2 id="assessmentHeading" tabindex="-1">
+                Eligibility assessment
+              </h2>
             </div>
-            <p class="assessment-copy">Schoolar shares your latest result and breakdown with scholarship administrators.</p>
-            <button class="button button-primary" id="checkButton" type="button">
-              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            <p class="assessment-copy">
+              Schoolar shares your latest result and breakdown with scholarship
+              administrators.
+            </p>
+            <button
+              class="button button-primary"
+              id="checkButton"
+              type="button"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-check"></use>
+              </svg>
               <span>Check eligibility</span>
             </button>
-            <p class="check-feedback" id="checkFeedback" role="status" hidden></p>
+            <p
+              class="check-feedback"
+              id="checkFeedback"
+              role="status"
+              hidden
+            ></p>
 
             <div class="result-area" id="resultArea" hidden>
-              <div class="result-summary" id="resultSummary" role="status" aria-atomic="true">
+              <div
+                class="result-summary"
+                id="resultSummary"
+                role="status"
+                aria-atomic="true"
+              >
                 <div class="title-group">
                   <span class="result-icon">
                     <svg class="icon" aria-hidden="true"><use></use></svg>
@@ -129,26 +218,47 @@
                 </div>
                 <p id="resultDescription"></p>
               </div>
-              <button class="button button-secondary" id="detailsButton" type="button"
-                aria-expanded="false" aria-controls="resultDetails">
+              <button
+                class="button button-secondary"
+                id="detailsButton"
+                type="button"
+                aria-expanded="false"
+                aria-controls="resultDetails"
+              >
                 <span>View eligibility result</span>
-                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-chevron"></use>
+                </svg>
               </button>
             </div>
           </section>
         </div>
 
-        <section class="panel details-panel" id="resultDetails" aria-labelledby="detailsHeading" hidden>
+        <section
+          class="panel details-panel"
+          id="resultDetails"
+          aria-labelledby="detailsHeading"
+          hidden
+        >
           <div class="panel-heading details-heading">
             <div>
               <h2 id="detailsHeading" tabindex="-1">Requirement breakdown</h2>
               <p id="detailsCount"></p>
             </div>
-            <button class="text-link" id="closeDetailsButton" type="button">Hide details</button>
+            <button class="text-link" id="closeDetailsButton" type="button">
+              Hide details
+            </button>
           </div>
           <ul class="checks-list" id="checksList"></ul>
-          <p class="empty-checks" id="emptyChecks" hidden>No scoreable requirements were provided for this scholarship.</p>
-          <section class="manual-requirements" id="manualRequirements" aria-labelledby="manualHeading" hidden>
+          <p class="empty-checks" id="emptyChecks" hidden>
+            No scoreable requirements were provided for this scholarship.
+          </p>
+          <section
+            class="manual-requirements"
+            id="manualRequirements"
+            aria-labelledby="manualHeading"
+            hidden
+          >
             <h3 id="manualHeading">Confirm with the scholarship provider</h3>
             <ul id="manualList"></ul>
           </section>
@@ -156,13 +266,28 @@
       </div>
     </main>
 
-    <dialog class="check-dialog" id="checkDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
-      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close eligibility dialog" autofocus>
-        <svg class="icon" aria-hidden="true"><use href="#icon-cross"></use></svg>
+    <dialog
+      class="check-dialog"
+      id="checkDialog"
+      aria-labelledby="dialogTitle"
+      aria-describedby="dialogDescription"
+    >
+      <button
+        class="dialog-close"
+        id="dialogClose"
+        type="button"
+        aria-label="Close eligibility dialog"
+        autofocus
+      >
+        <svg class="icon" aria-hidden="true">
+          <use href="#icon-cross"></use>
+        </svg>
       </button>
       <div class="dialog-portrait" aria-hidden="true">
         <div class="portrait-frame">
-          <svg class="icon" id="dialogPhotoFallback"><use href="#icon-profile"></use></svg>
+          <svg class="icon" id="dialogPhotoFallback">
+            <use href="#icon-profile"></use>
+          </svg>
           <img id="dialogPhoto" alt="" width="94" height="94" hidden />
         </div>
         <span class="dialog-outcome" id="dialogOutcome" hidden>
@@ -174,17 +299,32 @@
         <h2 id="dialogTitle"></h2>
         <p id="dialogDescription"></p>
       </div>
-      <button class="button button-primary dialog-action" id="dialogDetails" type="button" hidden>
+      <button
+        class="button button-primary dialog-action"
+        id="dialogDetails"
+        type="button"
+        hidden
+      >
         View eligibility result
-        <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        <svg class="icon" aria-hidden="true">
+          <use href="#icon-chevron"></use>
+        </svg>
       </button>
-      <button class="button button-primary dialog-action" id="dialogRetry" type="button" hidden>
+      <button
+        class="button button-primary dialog-action"
+        id="dialogRetry"
+        type="button"
+        hidden
+      >
         Try again
       </button>
     </dialog>
 
     <template id="profileFieldTemplate">
-      <div><dt></dt><dd></dd></div>
+      <div>
+        <dt></dt>
+        <dd></dd>
+      </div>
     </template>
     <template id="checkTemplate">
       <li class="check-row">
@@ -196,8 +336,14 @@
           </span>
         </div>
         <dl class="check-values">
-          <div><dt>Your profile</dt><dd data-profile></dd></div>
-          <div><dt>Requirement</dt><dd data-requirement></dd></div>
+          <div>
+            <dt>Your profile</dt>
+            <dd data-profile></dd>
+          </div>
+          <div>
+            <dt>Requirement</dt>
+            <dd data-requirement></dd>
+          </div>
         </dl>
         <p class="check-detail"></p>
       </li>
