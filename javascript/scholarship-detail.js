@@ -181,7 +181,7 @@ eligibilityButton.addEventListener("click", async function () {
     }
 
     window.schoolarNavigation?.start();
-    window.location.href = "/eligibility/" + encodeURIComponent(scholarship.id);
+    window.location.href = scholarshipEligibilityUrl(scholarship.id);
 });
 
 displayScholarship();

@@ -149,7 +149,7 @@
 
     function setScholarshipLink(id) {
         if (id) {
-            byId("backLink").href = "/scholarships/" + encodeURIComponent(id);
+            byId("backLink").href = scholarshipDetailUrl(id);
             byId("backLabel").textContent = "Back to scholarship";
         }
     }

@@ -64,7 +64,7 @@
 
         const link = document.createElement("a");
         link.className = "dashboard-mobile-only dashboard-card-link";
-        link.href = "/scholarships/" + encodeURIComponent(scholarship.id);
+        link.href = scholarshipDetailUrl(scholarship.id);
         link.setAttribute("aria-label", "View " + scholarship.name);
         link.addEventListener("click", event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {

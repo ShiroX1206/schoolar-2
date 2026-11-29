@@ -2,33 +2,69 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Manage Scholarships</title>
-        <meta name="description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
+    <meta
+      name="description"
+      content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information."
+    />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <link rel="canonical" href="https://schoolarv2.fvcloud.online/admin/scholarships" />
+    <link
+      rel="canonical"
+      href="https://schoolarv2.fvcloud.online/admin/scholarships"
+    />
     <meta property="og:title" content="Manage scholarships | SCHOOlar" />
-    <meta property="og:description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
-    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta
+      property="og:description"
+      content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information."
+    />
+    <meta
+      property="og:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-    <meta property="og:url" content="https://schoolarv2.fvcloud.online/admin/scholarships" />
+    <meta
+      property="og:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <meta
+      property="og:url"
+      content="https://schoolarv2.fvcloud.online/admin/scholarships"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SCHOOlar" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Manage scholarships | SCHOOlar" />
-    <meta name="twitter:description" content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information." />
-    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
-    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <meta
+      name="twitter:description"
+      content="Create, update, and manage SCHOOlar scholarship listings, including eligibility requirements, benefits, application deadlines, locations, and contact information."
+    />
+    <meta
+      name="twitter:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link rel="stylesheet" href="/SCHOOlar/css/admin-scholarships.css" />
-    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3"
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#15366c" />
-    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <link
+      rel="apple-touch-icon"
+      href="/SCHOOlar/images/schoolar-touch-180.png"
+    />
     <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
   <body class="schoolar-app">
@@ -36,14 +72,14 @@
     <aside class="sidebar">
       <h2>SCHOOlar</h2>
       <nav>
-        <a href="/admin"
+        <a href="/SCHOOlar/Admin/admin-dashboard.html"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Dashboard</a
         >
-        <a href="/admin/scholarships" class="active"
+        <a href="/SCHOOlar/Admin/admin-scholarships.html" class="active"
           ><img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" /> Manage
           Scholarships</a
         >
-        <a href="/" class="logout-link"
+        <a href="/SCHOOlar/Admin/admin-dashboard.html" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
@@ -147,7 +183,10 @@
           </div>
 
           <hr class="section-divider" />
-          <section class="criteria-settings" aria-labelledby="eligibility-criteria-heading">
+          <section
+            class="criteria-settings"
+            aria-labelledby="eligibility-criteria-heading"
+          >
             <h4 id="eligibility-criteria-heading">Eligibility checker rules</h4>
             <p class="hint">
               Students see these limits and how their saved profile compares.
@@ -181,7 +220,9 @@
             </div>
 
             <div class="field">
-              <label for="field-max-income">Maximum annual family income (₱)</label>
+              <label for="field-max-income"
+                >Maximum annual family income (₱)</label
+              >
               <input
                 type="number"
                 id="field-max-income"
@@ -189,7 +230,9 @@
                 step="0.01"
                 placeholder="e.g. 15000"
               />
-              <p class="hint">Students at or below this amount meet the income rule.</p>
+              <p class="hint">
+                Students at or below this amount meet the income rule.
+              </p>
             </div>
 
             <div class="field-row">
@@ -206,11 +249,21 @@
             <div class="field">
               <label>Eligible Year Levels</label>
               <div class="checkbox-group" id="year-level-checkboxes">
-                <label><input type="checkbox" value="1st Year" /> 1st Year</label>
-                <label><input type="checkbox" value="2nd Year" /> 2nd Year</label>
-                <label><input type="checkbox" value="3rd Year" /> 3rd Year</label>
-                <label><input type="checkbox" value="4th Year" /> 4th Year</label>
-                <label><input type="checkbox" value="5th Year" /> 5th Year</label>
+                <label
+                  ><input type="checkbox" value="1st Year" /> 1st Year</label
+                >
+                <label
+                  ><input type="checkbox" value="2nd Year" /> 2nd Year</label
+                >
+                <label
+                  ><input type="checkbox" value="3rd Year" /> 3rd Year</label
+                >
+                <label
+                  ><input type="checkbox" value="4th Year" /> 4th Year</label
+                >
+                <label
+                  ><input type="checkbox" value="5th Year" /> 5th Year</label
+                >
               </div>
               <p class="hint">None checked = open to every year level.</p>
             </div>
@@ -242,15 +295,19 @@
     </div>
 
     <nav class="mobile-nav schoolar-mobile-nav" aria-label="Administration">
-      <a href="/admin">
+      <a href="/SCHOOlar/Admin/admin-dashboard.html">
         <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
         <span class="schoolar-nav-label">Dashboard</span>
       </a>
-      <a href="/admin/scholarships" class="active" aria-current="page">
+      <a
+        href="/SCHOOlar/Admin/admin-scholarships.html"
+        class="active"
+        aria-current="page"
+      >
         <img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" />
         <span class="schoolar-nav-label">Scholarships</span>
       </a>
-      <a href="/" class="logout-link">
+      <a href="/SCHOOlar/Admin/admin-dashboard.html" class="logout-link">
         <img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" />
         <span class="schoolar-nav-label">Log out</span>
       </a>

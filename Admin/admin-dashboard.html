@@ -2,68 +2,123 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Admin Dashboard | SCHOOlar</title>
-        <meta name="description" content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current." />
+    <meta
+      name="description"
+      content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current."
+    />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="canonical" href="https://schoolarv2.fvcloud.online/admin" />
     <meta property="og:title" content="Administrator dashboard | SCHOOlar" />
-    <meta property="og:description" content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current." />
-    <meta property="og:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
+    <meta
+      property="og:description"
+      content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current."
+    />
+    <meta
+      property="og:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
+    <meta
+      property="og:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
     <meta property="og:url" content="https://schoolarv2.fvcloud.online/admin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SCHOOlar" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Administrator dashboard | SCHOOlar" />
-    <meta name="twitter:description" content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current." />
-    <meta name="twitter:image" content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png" />
-    <meta name="twitter:image:alt" content="SCHOOlar scholarship search and eligibility checker" />
-<link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
+    <meta
+      name="twitter:description"
+      content="Use the SCHOOlar administrator dashboard to manage scholarship information, review recent student eligibility activity, and keep listings accurate and current."
+    />
+    <meta
+      name="twitter:image"
+      content="https://schoolarv2.fvcloud.online/SCHOOlar/images/schoolar-og.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="SCHOOlar scholarship search and eligibility checker"
+    />
+    <link rel="icon" href="/favicon.ico?v=schoolar-1" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="/SCHOOlar/css/admin-dashboard.css?v=eligibility-activity-1" />
-    <link rel="stylesheet" href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/admin-dashboard.css?v=eligibility-activity-1"
+    />
+    <link
+      rel="stylesheet"
+      href="/SCHOOlar/css/app-responsive.css?v=schoolar-nav-3"
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#15366c" />
-    <link rel="apple-touch-icon" href="/SCHOOlar/images/schoolar-touch-180.png" />
+    <link
+      rel="apple-touch-icon"
+      href="/SCHOOlar/images/schoolar-touch-180.png"
+    />
     <script src="/SCHOOlar/javascript/pwa.js?v=schoolar-nav-3" defer></script>
   </head>
   <body class="schoolar-app">
-    <svg class="dashboard-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      class="dashboard-symbols"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="admin-icon-report" viewBox="0 0 24 24">
-        <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+        <path
+          d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"
+        />
         <rect x="8" y="2" width="8" height="4" rx="1" />
         <path d="m8 14 2.5 2.5L16 11" />
       </symbol>
-      <symbol id="admin-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
-      <symbol id="admin-icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="admin-icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="admin-icon-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
       <symbol id="admin-icon-clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
       </symbol>
       <symbol id="admin-icon-info" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-8h.01" />
       </symbol>
-      <symbol id="admin-icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
-      <symbol id="admin-icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="admin-icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="admin-icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
     </svg>
     <!-- Sidebar -->
     <aside class="sidebar">
       <h2>SCHOOlar</h2>
       <nav aria-label="Administration">
-        <a href="/admin" class="active" aria-current="page"
+        <a
+          href="/SCHOOlar/Admin/admin-dashboard.html"
+          class="active"
+          aria-current="page"
           ><img src="/SCHOOlar/icons/icons8-home-30.png" alt="" /> Dashboard</a
         >
-        <a href="/admin/scholarships"
+        <a href="/SCHOOlar/Admin/admin-scholarships.html"
           ><img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" /> Manage
           Scholarships</a
         >
-        <a href="/" class="logout-link"
+        <a href="/SCHOOlar/index.html" class="logout-link"
           ><img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" /> Logout</a
         >
       </nav>
@@ -101,11 +156,17 @@
           </div>
         </div>
 
-        <section class="activity-panel" id="eligibility-activity" aria-labelledby="activity-heading">
+        <section
+          class="activity-panel"
+          id="eligibility-activity"
+          aria-labelledby="activity-heading"
+        >
           <header class="activity-heading">
             <div class="activity-heading-copy">
               <span class="activity-mark">
-                <svg class="dashboard-icon" aria-hidden="true"><use href="#admin-icon-report"></use></svg>
+                <svg class="dashboard-icon" aria-hidden="true">
+                  <use href="#admin-icon-report"></use>
+                </svg>
               </span>
               <div>
                 <h2 id="activity-heading">Eligibility activity</h2>
@@ -121,22 +182,53 @@
           </header>
 
           <div class="activity-feedback" id="activity-feedback" role="status">
-            <svg class="dashboard-icon" aria-hidden="true"><use href="#admin-icon-report"></use></svg>
+            <svg class="dashboard-icon" aria-hidden="true">
+              <use href="#admin-icon-report"></use>
+            </svg>
             <p id="activity-message">Loading eligibility activity…</p>
           </div>
-          <button class="activity-button activity-retry" id="activity-retry" type="button" hidden>Try again</button>
-          <p class="dashboard-sr-only" id="activity-announcement" role="status"></p>
+          <button
+            class="activity-button activity-retry"
+            id="activity-retry"
+            type="button"
+            hidden
+          >
+            Try again
+          </button>
+          <p
+            class="dashboard-sr-only"
+            id="activity-announcement"
+            role="status"
+          ></p>
 
           <div id="activity-results" hidden>
             <div class="activity-columns" aria-hidden="true">
-              <span>Student</span><span>Scholarship</span><span>Result</span><span>Checked</span><span></span>
+              <span>Student</span><span>Scholarship</span><span>Result</span
+              ><span>Checked</span><span></span>
             </div>
-            <ul class="activity-list" id="activity-list" aria-label="Saved eligibility checks"></ul>
+            <ul
+              class="activity-list"
+              id="activity-list"
+              aria-label="Saved eligibility checks"
+            ></ul>
           </div>
-          <nav class="activity-pagination" id="activity-pagination" aria-label="Eligibility activity pages" hidden>
-            <button class="activity-button" id="activity-previous" type="button">Previous<span class="dashboard-sr-only"> page</span></button>
+          <nav
+            class="activity-pagination"
+            id="activity-pagination"
+            aria-label="Eligibility activity pages"
+            hidden
+          >
+            <button
+              class="activity-button"
+              id="activity-previous"
+              type="button"
+            >
+              Previous<span class="dashboard-sr-only"> page</span>
+            </button>
             <span id="activity-page"></span>
-            <button class="activity-button" id="activity-next" type="button">Next<span class="dashboard-sr-only"> page</span></button>
+            <button class="activity-button" id="activity-next" type="button">
+              Next<span class="dashboard-sr-only"> page</span>
+            </button>
           </nav>
         </section>
 
@@ -147,21 +239,39 @@
       </div>
     </main>
 
-    <dialog class="eligibility-dialog" id="eligibility-dialog" aria-labelledby="breakdown-title">
+    <dialog
+      class="eligibility-dialog"
+      id="eligibility-dialog"
+      aria-labelledby="breakdown-title"
+    >
       <header class="breakdown-heading">
         <div>
           <h2 id="breakdown-title">Eligibility breakdown</h2>
           <p id="breakdown-scholarship"></p>
         </div>
         <form method="dialog">
-          <button class="breakdown-close" type="submit" aria-label="Close breakdown" autofocus>
-            <svg class="dashboard-icon" aria-hidden="true"><use href="#admin-icon-x"></use></svg>
+          <button
+            class="breakdown-close"
+            type="submit"
+            aria-label="Close breakdown"
+            autofocus
+          >
+            <svg class="dashboard-icon" aria-hidden="true">
+              <use href="#admin-icon-x"></use>
+            </svg>
           </button>
         </form>
       </header>
       <div class="breakdown-content">
         <p class="breakdown-feedback" id="breakdown-message" role="status"></p>
-        <button class="activity-button" id="breakdown-retry" type="button" hidden>Try again</button>
+        <button
+          class="activity-button"
+          id="breakdown-retry"
+          type="button"
+          hidden
+        >
+          Try again
+        </button>
         <div id="breakdown-data" hidden>
           <div class="breakdown-summary">
             <div>
@@ -172,30 +282,52 @@
           </div>
           <h3 class="breakdown-rules-heading">Requirements</h3>
           <ul class="breakdown-list" id="breakdown-list"></ul>
-          <p class="breakdown-empty" id="breakdown-empty" hidden>No requirements could be evaluated for this check.</p>
+          <p class="breakdown-empty" id="breakdown-empty" hidden>
+            No requirements could be evaluated for this check.
+          </p>
         </div>
       </div>
     </dialog>
 
     <template id="activity-row-template">
       <li class="activity-row">
-        <div class="activity-student"><span class="dashboard-sr-only">Student </span><span data-student></span></div>
-        <div class="activity-scholarship"><span class="dashboard-sr-only">Scholarship </span><span data-scholarship></span></div>
-        <div class="activity-outcome"><span class="dashboard-sr-only">Result </span><span data-status></span><span class="activity-count" data-count></span></div>
+        <div class="activity-student">
+          <span class="dashboard-sr-only">Student </span
+          ><span data-student></span>
+        </div>
+        <div class="activity-scholarship">
+          <span class="dashboard-sr-only">Scholarship </span
+          ><span data-scholarship></span>
+        </div>
+        <div class="activity-outcome">
+          <span class="dashboard-sr-only">Result </span><span data-status></span
+          ><span class="activity-count" data-count></span>
+        </div>
         <time class="activity-time" data-time></time>
         <button class="activity-button activity-detail" type="button">
           <span>View breakdown</span>
-          <svg class="dashboard-icon" aria-hidden="true"><use href="#admin-icon-arrow"></use></svg>
+          <svg class="dashboard-icon" aria-hidden="true">
+            <use href="#admin-icon-arrow"></use>
+          </svg>
         </button>
       </li>
     </template>
 
     <template id="breakdown-row-template">
       <li class="breakdown-row">
-        <div class="breakdown-row-heading"><h4></h4><span data-status></span></div>
+        <div class="breakdown-row-heading">
+          <h4></h4>
+          <span data-status></span>
+        </div>
         <dl class="breakdown-comparison">
-          <div><dt>Saved value</dt><dd data-profile></dd></div>
-          <div><dt>Requirement</dt><dd data-requirement></dd></div>
+          <div>
+            <dt>Saved value</dt>
+            <dd data-profile></dd>
+          </div>
+          <div>
+            <dt>Requirement</dt>
+            <dd data-requirement></dd>
+          </div>
         </dl>
         <p data-detail></p>
       </li>
@@ -203,20 +335,29 @@
 
     <template id="eligibility-status-template">
       <span class="activity-status">
-        <svg class="dashboard-icon" aria-hidden="true"><use></use></svg><span></span>
+        <svg class="dashboard-icon" aria-hidden="true"><use></use></svg
+        ><span></span>
       </span>
     </template>
 
     <nav class="mobile-nav schoolar-mobile-nav" aria-label="Administration">
-      <a href="/admin" class="active" aria-label="Dashboard" aria-current="page">
+      <a
+        href="/SCHOOlar/Admin/admin-dashboard.html"
+        class="active"
+        aria-label="Dashboard"
+        aria-current="page"
+      >
         <img src="/SCHOOlar/icons/icons8-home-30.png" alt="" />
         <span class="schoolar-nav-label">Dashboard</span>
       </a>
-      <a href="/admin/scholarships" aria-label="Manage scholarships">
+      <a
+        href="/SCHOOlar/Admin/admin-scholarships.html"
+        aria-label="Manage scholarships"
+      >
         <img src="/SCHOOlar/icons/icons8-scholarship-30.png" alt="" />
         <span class="schoolar-nav-label">Scholarships</span>
       </a>
-      <a href="/" class="logout-link" aria-label="Log out">
+      <a href="/SCHOOlar/index.html" class="logout-link" aria-label="Log out">
         <img src="/SCHOOlar/icons/icons8-logout-30.png" alt="" />
         <span class="schoolar-nav-label">Log out</span>
       </a>

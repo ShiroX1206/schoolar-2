@@ -3,6 +3,24 @@
 
 const API_BASE = "/SCHOOlar/api";
 
+function isLocalSubdirectoryInstall() {
+    return /^\/schoolar\//i.test(window.location.pathname);
+}
+
+function scholarshipDetailUrl(id) {
+    const encodedId = encodeURIComponent(id);
+    return isLocalSubdirectoryInstall()
+        ? "/SCHOOlar/User/scholarship-detail.html?id=" + encodedId
+        : "/scholarships/" + encodedId;
+}
+
+function scholarshipEligibilityUrl(id) {
+    const encodedId = encodeURIComponent(id);
+    return isLocalSubdirectoryInstall()
+        ? "/SCHOOlar/User/user-eligibility.html?id=" + encodedId
+        : "/eligibility/" + encodedId;
+}
+
 async function apiRequest(url, options) {
     const requestOptions = options || {};
 
@@ -74,7 +92,7 @@ function createScholarshipCard(scholarship) {
             body: JSON.stringify({ scholarship_id: Number(scholarship.id) })
         }).catch(error => console.log("Could not record scholarship view.", error));
         window.schoolarNavigation?.start();
-        window.location.href = "/scholarships/" + encodeURIComponent(scholarship.id);
+        window.location.href = scholarshipDetailUrl(scholarship.id);
     });
 
     return card;
