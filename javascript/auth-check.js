@@ -45,7 +45,11 @@ async function checkPageAccess() {
                     console.log("Logout request failed.");
                 }
 
-                window.location.href = "/";
+                // Local XAMPP serves the app from /SCHOOlar; the deployed
+                // site serves its home page at the domain root.
+                window.location.href = /^\/schoolar\//i.test(window.location.pathname)
+                    ? "/SCHOOlar/index.html"
+                    : "/";
             });
         });
     } catch (error) {
